@@ -1,0 +1,68 @@
+[
+  {
+    "id": "foodpin",
+    "title": "FoodPin",
+    "description": "A mobile application to bookmark restaurants from maps to visit later.",
+    "tags": [
+      "React Native",
+      "Expo",
+      "Google Maps"
+    ],
+    "image": "/splash-art.png",
+    "github": "https://github.com/amalthilakan",
+    "live": "#",
+    "apk": "/foodpin-v-1.0.6.apk"
+  },
+  {
+    "id": "recipe-recommendation-system",
+    "title": "Recipe Recommendation System",
+    "description": "A personalized recommendation system using machine learning algorithms to suggest recipes based on user preferences.",
+    "tags": [
+      "Machine Learning",
+      "Python",
+      "Data Science"
+    ],
+    "image": "https://picsum.photos/id/292/800/600",
+    "github": "https://github.com/amalthilakan",
+    "live": "#"
+  },
+  {
+    "id": "indian-sign-language-detection",
+    "title": "Indian Sign Language Detection",
+    "description": "Sign language detection model using Google Mediapipe and Recurrent Neural Networks.",
+    "tags": [
+      "Deep Learning",
+      "Computer Vision",
+      "Mediapipe"
+    ],
+    "image": "/Airbrush-OBJECT-REMOVER-1764249577391.jpg",
+    "github": "https://github.com/amalthilakan",
+    "live": "#"
+  },
+  {
+    "id": "breast-cancer-detection",
+    "title": "Breast Cancer Detection",
+    "description": "Predictive models for early detection and classification of breast cancer cases using ML techniques.",
+    "tags": [
+      "Machine Learning",
+      "Healthcare",
+      "Python"
+    ],
+    "image": "/Mammography.webp",
+    "github": "https://github.com/amalthilakan",
+    "live": "#"
+  },
+  {
+    "id": "cable-operator-management",
+    "title": "Cable Operator Management",
+    "description": "Web-based platform to manage cable operator operations efficiently, handling user data and billing.",
+    "tags": [
+      "Web Dev",
+      "Management",
+      "Database"
+    ],
+    "image": "https://picsum.photos/id/1/800/600",
+    "github": "https://github.com/amalthilakan",
+    "live": "#"
+  }
+]

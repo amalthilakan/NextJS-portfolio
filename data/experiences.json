@@ -1,0 +1,72 @@
+[
+  {
+    "id": "datahub-technologies",
+    "role": "Software Developer (Python Django Full Stack)",
+    "company": "Datahub Technologies",
+    "location": "",
+    "logo": "/logos/datahub-technologies.png",
+    "website": "https://datahubtechnologies.com/",
+    "duration": "Apr 2026 – Present",
+    "description": [
+      "Developing and maintaining web applications for client and internal projects.",
+      "Building backend features and APIs using Python and Django.",
+      "Collaborating with the team on requirements, testing, and deployment."
+    ]
+  },
+  {
+    "id": "ay-tech",
+    "role": "Python Django Internship",
+    "company": "AY Tech",
+    "location": "",
+    "logo": "/logos/ay-tech.png",
+    "website": "https://www.aytech.co.in/",
+    "duration": "Sep 2025 – Mar 2026",
+    "description": [
+      "Developing scalable web applications using Python and Django.",
+      "Collaborating with the team to design and implement new features.",
+      "Gaining hands-on experience in backend development and database management."
+    ]
+  },
+  {
+    "id": "centgrade-labs",
+    "role": "Software Engineer (Intern)",
+    "company": "Centgrade Labs",
+    "location": "Kalamassery",
+    "logo": "/logos/centgrade-labs.png",
+    "website": "https://centgradelabs.com/",
+    "duration": "Oct 2024 – Feb 2025",
+    "description": [
+      "Assisted in software development projects using modern web technologies.",
+      "Collaborated with senior engineers on full-stack development tasks.",
+      "Participated in code reviews and agile meetings."
+    ]
+  },
+  {
+    "id": "right-soft-options",
+    "role": "MEARN Stack Development",
+    "company": "Right Soft Options",
+    "location": "Kaloor, Kerala",
+    "logo": "/logos/right-soft-options.png",
+    "website": "https://rightsoftoptions.com/",
+    "duration": "Jun 2024 – Sep 2024",
+    "description": [
+      "Developed full-stack web applications using MongoDB, Express, React, and Node.js.",
+      "Implemented RESTful APIs and database schemas.",
+      "Optimized frontend performance and user experience."
+    ]
+  },
+  {
+    "id": "acmegrade",
+    "role": "Android Development Using Java",
+    "company": "Acmegrade",
+    "location": "Bengaluru",
+    "logo": "/logos/acmegrade.svg",
+    "website": "https://www.acmegrade.com/",
+    "duration": "Jun 2023 – Jul 2023",
+    "description": [
+      "Built native Android applications using Java and Android Studio.",
+      "Learned about mobile app lifecycle, UI design, and data storage.",
+      "Completed a capstone project demonstrating core Android concepts."
+    ]
+  }
+]

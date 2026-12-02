@@ -1,0 +1,61 @@
+[
+  {
+    "id": "languages",
+    "category": "Languages",
+    "skills": [
+      { "name": "Python", "icon": "python" },
+      { "name": "C", "icon": "c" },
+      { "name": "C++", "icon": "cplusplus" },
+      { "name": "Java", "icon": "java" },
+      { "name": "JavaScript", "icon": "javascript" },
+      { "name": "TypeScript", "icon": "typescript" }
+    ]
+  },
+  {
+    "id": "frameworks-libraries",
+    "category": "Frameworks & Libraries",
+    "skills": [
+      { "name": "React", "icon": "react" },
+      { "name": "React Native", "icon": "reactnative" },
+      { "name": "NodeJS", "icon": "nodejs" },
+      { "name": "ExpressJS", "icon": "express" },
+      { "name": "Django", "icon": "django" }
+    ]
+  },
+  {
+    "id": "web-technologies",
+    "category": "Web Technologies",
+    "skills": [
+      { "name": "HTML", "icon": "html" },
+      { "name": "CSS", "icon": "css" },
+      { "name": "Redux", "icon": "redux" },
+      { "name": "Axios", "icon": "axios" },
+      { "name": "REST API", "icon": "api" }
+    ]
+  },
+  {
+    "id": "databases",
+    "category": "Databases",
+    "skills": [
+      { "name": "SQL", "icon": "database" },
+      { "name": "SQLite", "icon": "sqlite" },
+      { "name": "MongoDB", "icon": "mongodb" }
+    ]
+  },
+  {
+    "id": "tools",
+    "category": "Tools",
+    "skills": [
+      { "name": "Git", "icon": "git" },
+      { "name": "VS Code", "icon": "vscode" }
+    ]
+  },
+  {
+    "id": "data-science",
+    "category": "Data Science",
+    "skills": [
+      { "name": "Machine Learning", "icon": "tensorflow" },
+      { "name": "Data Analysis", "icon": "pandas" }
+    ]
+  }
+]
