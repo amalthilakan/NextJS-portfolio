@@ -59,7 +59,12 @@ function useCollection<T extends { id: string }>(name: CollectionName) {
             const body = await res.json();
             if (!res.ok) throw new Error(body.error);
             setDirty(false);
-            toast.success(`Saved ${name}`);
+            const removed: string[] = body.removed ?? [];
+            toast.success(
+                removed.length
+                    ? `Saved ${name} · removed ${removed.length} old image${removed.length > 1 ? 's' : ''}`
+                    : `Saved ${name}`
+            );
             window.dispatchEvent(new Event('admin:saved'));
         } catch (e) {
             toast.error((e as Error).message || 'Save failed');
@@ -151,7 +156,7 @@ function ImageField({ label, value, onChange, folder, name, preview }: {
                             setBusy(true);
                             try {
                                 onChange(await uploadImage(file, folder, name));
-                                toast.success('Image uploaded — remember to save');
+                                toast.success('Image uploaded. Save to apply it (the old image is removed then).');
                             } catch (err) {
                                 toast.error((err as Error).message);
                             } finally {

@@ -28,11 +28,12 @@ export async function POST(req: Request) {
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, '-')
             .replace(/^-+|-+$/g, '') || 'image';
-    const fileName = `${base}${ext}`;
+    // A unique suffix per upload: the new image never collides with the old one (so browsers and
+    // the image optimizer can't show a cached copy), and the old file is removed on save.
+    const fileName = `${base}-${Date.now().toString(36)}${ext}`;
 
     await fs.mkdir(path.join(PUBLIC_DIR, folder), { recursive: true });
     await fs.writeFile(path.join(PUBLIC_DIR, folder, fileName), Buffer.from(await file.arrayBuffer()));
 
-    // Cache-buster so the admin preview refreshes when a logo is replaced.
-    return NextResponse.json({ path: `/${folder}/${fileName}`, version: Date.now() });
+    return NextResponse.json({ path: `/${folder}/${fileName}` });
 }
