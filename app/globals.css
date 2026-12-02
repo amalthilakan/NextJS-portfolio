@@ -120,10 +120,16 @@
   body {
     @apply bg-background text-foreground;
   }
-  
+
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+    scroll-padding-top: 72px;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 0;
+    }
   }
 }
 
@@ -132,13 +138,15 @@
     mix-blend-mode: normal;
 }
 
-* {
+/* Hide the system cursor only while an animated cursor is enabled (admin → Settings). */
+.custom-cursor,
+.custom-cursor * {
   cursor: none !important;
 }
 
-input,
-textarea,
-select {
+.custom-cursor input,
+.custom-cursor textarea,
+.custom-cursor select {
   cursor: text !important;
 }
 
@@ -153,4 +161,67 @@ a:focus-visible {
   outline: 2px solid #7C4DFF;
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/* Subtle grid backdrop used behind the hero */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(0 0 0 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dark .bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+}
+
+/* Dotted backdrop used behind the sidebar navigation */
+.bg-dots {
+  background-image: radial-gradient(rgb(0 0 0 / 0.12) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.dark .bg-dots {
+  background-image: radial-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1px);
+}
+
+/* ---- Retractable sidebar ----
+   State lives on <html data-sidebar="collapsed">, set before paint by the
+   inline script in app/layout.tsx, so there is no flash on load. */
+:root {
+  --sidebar-w: 15rem;
+}
+
+html[data-sidebar='collapsed'] {
+  --sidebar-w: 4.5rem;
+}
+
+html[data-sidebar='collapsed'] .sidebar-full,
+html:not([data-sidebar='collapsed']) .sidebar-rail {
+  display: none;
+}
+
+.sidebar-full,
+.sidebar-rail {
+  animation: sidebar-fade 0.25s ease 0.12s both;
+}
+
+@keyframes sidebar-fade {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-full,
+  .sidebar-rail {
+    animation: none;
+  }
 }

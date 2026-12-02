@@ -1,171 +1,56 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import {
-    FaPython, FaJava, FaHtml5, FaCss3Alt, FaJs, FaReact,
-    FaNodeJs, FaDatabase, FaGitAlt
-} from 'react-icons/fa';
-import {
-    SiTypescript, SiDjango, SiMongodb, SiSqlite,
-    SiTensorflow, SiPandas, SiAxios, SiRedux, SiExpress,
-    SiC, SiCplusplus
-} from 'react-icons/si';
-import { VscVscode } from 'react-icons/vsc';
-import { TbApi, TbBrandReactNative } from 'react-icons/tb';
-import { SkillCardSkeleton } from '@/components/SkeletonCard';
+import SectionHeader from '@/components/SectionHeader';
+import { SKILL_ICONS } from '@/lib/skill-icons';
+import type { SkillGroup } from '@/lib/portfolio-types';
+import skillsData from '@/data/skills.json';
 
-type Skill = {
-    name: string;
-    icon: React.ElementType | null;
-};
-
-const skillGroups: Record<string, Skill[]> = {
-    Languages: [
-        { name: 'Python', icon: FaPython },
-        { name: 'C', icon: SiC },
-        { name: 'C++', icon: SiCplusplus },
-        { name: 'Java', icon: FaJava },
-        { name: 'JavaScript', icon: FaJs },
-        { name: 'TypeScript', icon: SiTypescript },
-    ],
-    "Frameworks & Libraries": [
-        { name: 'React', icon: FaReact },
-        { name: 'React Native', icon: TbBrandReactNative },
-        { name: 'NodeJS', icon: FaNodeJs },
-        { name: 'ExpressJS', icon: SiExpress },
-        { name: 'Django', icon: SiDjango },
-    ],
-    "Web Technologies": [
-        { name: 'HTML', icon: FaHtml5 },
-        { name: 'CSS', icon: FaCss3Alt },
-        { name: 'Redux', icon: SiRedux },
-        { name: 'Axios', icon: SiAxios },
-        { name: 'REST API', icon: TbApi },
-    ],
-    Databases: [
-        { name: 'SQL', icon: FaDatabase },
-        { name: 'SQLite', icon: SiSqlite },
-        { name: 'MongoDB', icon: SiMongodb },
-    ],
-
-    Tools: [
-        { name: 'Git', icon: FaGitAlt },
-        { name: 'VS Code', icon: VscVscode },
-    ],
-    "Data Science": [
-        { name: 'Machine Learning', icon: SiTensorflow },
-        { name: 'Data Analysis', icon: SiPandas },
-    ],
-};
+const groups = skillsData as SkillGroup[];
 
 export default function SkillsSection() {
-    const [isLoading, setIsLoading] = useState(true);
-
-    useEffect(() => {
-        const timer = setTimeout(() => setIsLoading(false), 100);
-        return () => clearTimeout(timer);
-    }, []);
-
-    // Pre-compute all skill positions at top level (respecting Rules of Hooks)
-    const allSkillPositions = useMemo(() => {
-        const positions: Record<string, { marginTop: number; marginLeft: number; marginRight: number }[]> = {};
-        Object.entries(skillGroups).forEach(([category, skills]) => {
-            positions[category] = skills.map((_, index) => ({
-                marginTop: (index % 3) * 10,
-                marginLeft: (index % 4) * 5,
-                marginRight: (index % 2) * 5,
-            }));
-        });
-        return positions;
-    }, []);
-
     return (
-        <section id="skills" className="py-20 bg-gray-50/50 dark:bg-zinc-900/20">
-            <div className="max-w-6xl mx-auto px-6">
-                {/* Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="text-center mb-16"
-                >
-                    <h1 className="text-4xl font-bold tracking-tight">
-                        Technical Skills
-                    </h1>
-                    <p className="mt-4 text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                        A curated set of technologies and tools I use to build scalable,
-                        maintainable, and user-focused applications.
-                    </p>
-                </motion.div>
+        <section id="skills" className="border-t border-gray-200 py-28 dark:border-white/10">
+            <div className="mx-auto max-w-6xl px-6 md:px-12">
+                <SectionHeader
+                    index="02"
+                    label="skills"
+                    title="The toolkit."
+                    description="Technologies and tools I use to build scalable, maintainable and user-focused applications."
+                />
 
-                {/* Skill Groups */}
-                {isLoading ? (
-                    <div className="space-y-14">
-                        {[1, 2, 3].map((i) => (
-                            <div key={i}>
-                                <div className="h-6 w-40 bg-gray-300/20 dark:bg-gray-300/10 rounded mb-6 animate-pulse" />
-                                <SkillCardSkeleton />
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    {groups.map((group, gi) => (
+                        <motion.div
+                            key={group.id}
+                            className="group/card relative overflow-hidden rounded-3xl border border-gray-200 bg-white/90 backdrop-blur-sm p-7 transition-colors hover:border-[#7C4DFF]/40 dark:border-white/10 dark:bg-[#111114]/90"
+                            initial={{ opacity: 0 }}
+                            whileInView={{ opacity: 1 }}
+                            viewport={{ once: true, margin: '-40px' }}
+                            transition={{ duration: 0.5, delay: gi * 0.06 }}
+                        >
+                            <div className="mb-6 flex items-baseline justify-between">
+                                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{group.category}</h3>
+                                <span className="font-mono text-xs text-gray-400">{String(group.skills.length).padStart(2, '0')}</span>
                             </div>
-                        ))}
-                    </div>
-                ) : (
-                    <div className="space-y-14">
-                        {Object.entries(skillGroups).map(([category, skills], i) => {
-                            const skillPositions = allSkillPositions[category];
-
-                            return (
-                                <motion.div
-                                    key={category}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true, margin: "-20px" }}
-                                    transition={{ delay: i * 0.1 }}
-                                >
-                                    <h2 className="text-xl font-semibold mb-6 border-l-4 border-[#7C4DFF] pl-4">
-                                        {category}
-                                    </h2>
-
-                                    <div className="flex flex-wrap gap-4 relative z-10">
-                                        {skills.map((skill, index) => (
-                                            <motion.div
-                                                key={skill.name}
-                                                className="relative group"
-                                                style={{
-                                                    marginTop: `${skillPositions[index].marginTop}px`,
-                                                    marginLeft: `${skillPositions[index].marginLeft}px`,
-                                                    marginRight: `${skillPositions[index].marginRight}px`
-                                                }}
-                                                initial={{ opacity: 0, scale: 0 }}
-                                                animate={{
-                                                    opacity: 1,
-                                                    scale: 1,
-                                                }}
-                                                transition={{
-                                                    opacity: { duration: 0.5, delay: index * 0.05 },
-                                                    scale: { duration: 0.5, delay: index * 0.05 },
-                                                }}
-                                                whileHover={{ scale: 1.15, zIndex: 10 }}
-                                            >
-                                                <div className="flex flex-col items-center justify-center w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white/70 dark:bg-white/5 backdrop-blur-sm border border-gray-200 dark:border-white/10 shadow-sm group-hover:shadow-lg group-hover:border-[#7C4DFF]/50 transition-all cursor-pointer">
-                                                    <div className="text-2xl sm:text-3xl mb-1 sm:mb-2 text-[#7C4DFF] group-hover:scale-110 transition-transform duration-300">
-                                                        {skill.icon ? (
-                                                            <skill.icon />
-                                                        ) : (
-                                                            <span className="text-lg font-semibold">{'</>'}</span>
-                                                        )}
-                                                    </div>
-                                                    <span className="text-xs sm:text-sm font-medium text-center px-2 pointer-events-none select-none text-gray-800 dark:text-gray-200 line-clamp-1">
-                                                        {skill.name}
-                                                    </span>
-                                                </div>
-                                            </motion.div>
-                                        ))}
-                                    </div>
-                                </motion.div>
-                            );
-                        })}
-                    </div>
-                )}
+                            <ul className="flex flex-wrap gap-2">
+                                {group.skills.filter((s) => s.name.trim()).map((skill) => {
+                                    const Icon = SKILL_ICONS[skill.icon];
+                                    return (
+                                        <li
+                                            key={skill.name}
+                                            className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 transition-all hover:-translate-y-0.5 hover:border-[#7C4DFF]/60 hover:text-[#7C4DFF] dark:border-white/10 dark:bg-white/[0.04] dark:text-gray-300"
+                                        >
+                                            <span className="text-base text-[#7C4DFF]">{Icon ? <Icon /> : '</>'}</span>
+                                            {skill.name}
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                            <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px scale-x-0 bg-[#7C4DFF] transition-transform duration-500 group-hover/card:scale-x-100" />
+                        </motion.div>
+                    ))}
+                </div>
             </div>
         </section>
     );
