@@ -31,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -43,13 +43,9 @@ export default function RootLayout({
                   }
                 } catch (e) {}
                 try {
-                  var localTheme = localStorage.getItem('theme');
-                  var supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                  if (localTheme === 'dark' || (!localTheme && supportDarkMode)) {
-                    document.documentElement.classList.add('dark');
-                  } else {
-                    document.documentElement.classList.remove('dark');
-                  }
+                  // The site is always dark. Clear any old "light" choice saved by the former theme toggle.
+                  document.documentElement.classList.add('dark');
+                  localStorage.removeItem('theme');
                 } catch (e) {}
               })();
             `,
