@@ -29,9 +29,19 @@ const itemVariants = {
 
 const experiences = [
     {
+        role: "Software Developer(Python Django Full Stack)",
+        company: "Datahub Technologies",
+        duration: "Apr 2026 – Present",
+        description: [
+            "Developing and maintaining web applications for client and internal projects.",
+            "Building backend features and APIs using Python and Django.",
+            "Collaborating with the team on requirements, testing, and deployment."
+        ]
+    },
+    {
         role: "Python Django Internship",
         company: "AY Tech",
-        duration: "Sep 2025 – Ongoing",
+        duration: "Sep 2025 – Mar 2026",
         description: [
             "Developing scalable web applications using Python and Django.",
             "Collaborating with the team to design and implement new features.",
