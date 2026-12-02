@@ -22,7 +22,7 @@
       "Python",
       "Data Science"
     ],
-    "image": "https://picsum.photos/id/292/800/600",
+    "image": "/projects/recipe-recommendation-system.webp",
     "github": "https://github.com/amalthilakan",
     "live": "#"
   },
@@ -35,7 +35,7 @@
       "Computer Vision",
       "Mediapipe"
     ],
-    "image": "/Airbrush-OBJECT-REMOVER-1764249577391.jpg",
+    "image": "/projects/indian-sign-language-detection.webp",
     "github": "https://github.com/amalthilakan",
     "live": "#"
   },
@@ -48,7 +48,7 @@
       "Healthcare",
       "Python"
     ],
-    "image": "/Mammography.webp",
+    "image": "/projects/breast-cancer-detection.webp",
     "github": "https://github.com/amalthilakan",
     "live": "#"
   },
@@ -61,7 +61,7 @@
       "Management",
       "Database"
     ],
-    "image": "https://picsum.photos/id/1/800/600",
+    "image": "/projects/cable-operator-management.webp",
     "github": "https://github.com/amalthilakan",
     "live": "#"
   }
