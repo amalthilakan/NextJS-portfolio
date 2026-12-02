@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLenis } from 'lenis/react';
 import { HiMenuAlt2, HiX } from 'react-icons/hi';
+import { Briefcase, Code2, FolderKanban, House, Mail, PanelLeftClose, PanelLeftOpen, User } from 'lucide-react';
 import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin, IconPalette } from '@tabler/icons-react';
 import MenuAnimation from '@/components/animata/list/menu-animation';
 import FlowerMenu from '@/components/animata/fabs/flower-menu';
@@ -14,16 +15,16 @@ import { cn } from '@/lib/utils';
 import { navFont } from '@/lib/fonts';
 
 export const NAV_SECTIONS = [
-    { id: 'home', label: 'Home' },
-    { id: 'about', label: 'About' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'contact', label: 'Contact' },
+    { id: 'home', label: 'Home', icon: House },
+    { id: 'about', label: 'About', icon: User },
+    { id: 'skills', label: 'Skills', icon: Code2 },
+    { id: 'projects', label: 'Projects', icon: FolderKanban },
+    { id: 'experience', label: 'Experience', icon: Briefcase },
+    { id: 'contact', label: 'Contact', icon: Mail },
 ];
 
 const LINKS = [
-    { label: 'Color Palette Generator', href: '/tools/color-palette-generator', icon: IconPalette, external: false },
+    { label: 'Palette Generator', href: '/tools/color-palette-generator', icon: IconPalette, external: false },
     { label: 'GitHub', href: 'https://github.com/amalthilakan', icon: IconBrandGithub },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/amalthilakan', icon: IconBrandLinkedin },
     { label: 'Instagram', href: 'https://www.instagram.com/joyboy__._?igsh=d2tvMzNiMDFjMXZ3', icon: IconBrandInstagram },
@@ -43,9 +44,22 @@ function Logo({ onClick }: { onClick: () => void }) {
     );
 }
 
+/** Small tooltip shown to the right of rail icons. */
+function RailTip({ children }: { children: React.ReactNode }) {
+    return (
+        <span className="pointer-events-none absolute left-full top-1/2 ml-3 -translate-y-1/2 whitespace-nowrap rounded-md bg-gray-900 px-2 py-1 text-xs font-medium text-white opacity-0 transition-opacity group-hover/rail:opacity-100 group-focus-visible/rail:opacity-100 dark:bg-white dark:text-gray-900">
+            {children}
+        </span>
+    );
+}
+
+const railBtn =
+    'group/rail relative flex h-10 w-10 items-center justify-center rounded-xl text-gray-500 transition-colors hover:bg-[#7C4DFF]/10 hover:text-[#7C4DFF] dark:text-gray-400';
+
 export default function Sidebar() {
     const [active, setActive] = useState('home');
     const [open, setOpen] = useState(false);
+    const [collapsed, setCollapsed] = useState(false);
     const lenis = useLenis();
     const pathname = usePathname();
     const router = useRouter();
@@ -64,6 +78,23 @@ export default function Sidebar() {
         });
         return () => observer.disconnect();
     }, [onHome]);
+
+    // Sync with the state the inline script in layout.tsx restored before paint.
+    useEffect(() => {
+        setCollapsed(document.documentElement.dataset.sidebar === 'collapsed');
+    }, []);
+
+    const toggleCollapsed = () => {
+        const next = !collapsed;
+        setCollapsed(next);
+        if (next) document.documentElement.dataset.sidebar = 'collapsed';
+        else delete document.documentElement.dataset.sidebar;
+        try {
+            localStorage.setItem('sidebar', next ? 'collapsed' : 'open');
+        } catch {
+            // Storage blocked (e.g. private mode): the toggle still works for this visit.
+        }
+    };
 
     // Lock page scroll while the mobile drawer is open.
     useEffect(() => {
@@ -87,7 +118,7 @@ export default function Sidebar() {
         <>
             <Logo onClick={() => go('home')} />
 
-            <nav aria-label="Main navigation" className="mt-14">
+            <nav aria-label="Main navigation" className="mt-12">
                 <MenuAnimation
                     className="gap-1"
                     labelClassName={navFont.className}
@@ -103,7 +134,7 @@ export default function Sidebar() {
                     backgroundColor="#7C4DFF"
                     iconColor="#ffffff"
                     togglerSize={44}
-                    petalGap={18}
+                    petalGap={14}
                     triggerLabel="Open links"
                     menuLabel="Links"
                 />
@@ -121,9 +152,71 @@ export default function Sidebar() {
 
     return (
         <>
-            {/* Desktop: fixed left rail */}
-            <aside className="fixed inset-y-0 left-0 z-40 bg-dots hidden w-72 flex-col border-r border-gray-200 bg-white/80 px-7 py-8 backdrop-blur-xl dark:border-white/10 dark:bg-[#09090b]/90 lg:flex">
-                {content}
+            {/* Desktop: fixed sidebar, retractable to an icon rail. Width comes from --sidebar-w (globals.css). */}
+            <aside className="bg-dots fixed inset-y-0 left-0 z-40 hidden w-(--sidebar-w) flex-col border-r border-gray-200 bg-white/80 backdrop-blur-xl transition-[width] duration-300 ease-out dark:border-white/10 dark:bg-[#09090b]/90 lg:flex">
+                <button
+                    type="button"
+                    onClick={toggleCollapsed}
+                    aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                    aria-expanded={!collapsed}
+                    title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                    className="absolute -right-3.5 top-9 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 shadow-sm transition-colors hover:border-[#7C4DFF] hover:text-[#7C4DFF] dark:border-white/10 dark:bg-[#141418] dark:text-gray-400"
+                >
+                    {collapsed ? <PanelLeftOpen size={14} /> : <PanelLeftClose size={14} />}
+                </button>
+
+                {/* Expanded */}
+                <div className="sidebar-full flex h-full w-60 flex-col px-6 py-8">{content}</div>
+
+                {/* Collapsed: icon rail */}
+                <div className="sidebar-rail flex h-full w-18 flex-col items-center py-8">
+                    <button
+                        type="button"
+                        onClick={() => go('home')}
+                        aria-label="Go to top"
+                        className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7C4DFF] font-mono text-sm font-bold text-white shadow-lg shadow-[#7C4DFF]/30"
+                    >
+                        AT
+                    </button>
+                    <nav aria-label="Main navigation" className="mt-12 flex flex-col items-center gap-2">
+                        {NAV_SECTIONS.map(({ id, label, icon: Icon }) => {
+                            const isActive = onHome && active === id;
+                            return (
+                                <button
+                                    key={id}
+                                    type="button"
+                                    onClick={() => go(id)}
+                                    aria-label={label}
+                                    aria-current={isActive ? 'true' : undefined}
+                                    className={cn(railBtn, isActive && 'bg-[#7C4DFF]/10 text-[#7C4DFF] dark:text-[#7C4DFF]')}
+                                >
+                                    <Icon size={19} aria-hidden="true" />
+                                    <RailTip>{label}</RailTip>
+                                </button>
+                            );
+                        })}
+                    </nav>
+                    <div className="mt-auto flex flex-col items-center gap-2">
+                        {LINKS.map(({ label, href, icon: Icon, external }) => (
+                            <a
+                                key={href}
+                                href={href}
+                                aria-label={label}
+                                {...(external === false ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+                                className={railBtn}
+                            >
+                                <Icon size={18} aria-hidden="true" />
+                                <RailTip>{label}</RailTip>
+                            </a>
+                        ))}
+                        <div className="mt-2 border-t border-gray-200 pt-3 dark:border-white/10">
+                            <AnimatedThemeToggler
+                                className="rounded-full p-2 text-gray-600 transition-colors hover:bg-gray-100 dark:text-yellow-400 dark:hover:bg-white/10"
+                                aria-label="Toggle theme"
+                            />
+                        </div>
+                    </div>
+                </div>
             </aside>
 
             {/* Mobile: top bar + drawer */}

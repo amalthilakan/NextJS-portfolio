@@ -36,7 +36,8 @@ export interface SkillGroup {
 export type CollectionName = 'experiences' | 'projects' | 'skills';
 export const COLLECTIONS: CollectionName[] = ['experiences', 'projects', 'skills'];
 
-export const CURSOR_TYPES = ['smooth', 'dot'] as const;
+/** 'none' = the normal system cursor, no animation. */
+export const CURSOR_TYPES = ['smooth', 'dot', 'none'] as const;
 export type CursorType = (typeof CURSOR_TYPES)[number];
 
 /** Site-wide settings stored in data/settings.json (an object, not a list). */

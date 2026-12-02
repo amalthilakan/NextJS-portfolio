@@ -1,10 +1,10 @@
 'use client';
 
-import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
 import { HiArrowRight } from 'react-icons/hi';
 import { useLenis } from 'lenis/react';
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { EncryptedText } from '@/components/ui/encrypted-text';
 import ResumeButton from '@/components/ResumeButton';
 import Footer from '@/components/Footer';
@@ -15,6 +15,12 @@ import SkillsSection from '@/components/sections/SkillsSection';
 import ContactSection from '@/components/sections/ContactSection';
 import type { Experience, Project, SkillGroup } from '@/lib/portfolio-types';
 import experiencesData from '@/data/experiences.json';
+
+// three.js is heavy: load the 3D lanyard on the client only, after the hero text.
+const Lanyard = dynamic(() => import('@/components/Lanyard'), {
+    ssr: false,
+    loading: () => <div className="h-full w-full animate-pulse rounded-3xl bg-[#7C4DFF]/5" />,
+});
 import projectsData from '@/data/projects.json';
 import skillsData from '@/data/skills.json';
 
@@ -33,21 +39,28 @@ const rise = (delay: number) => ({
     transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const },
 });
 
+/** true on desktop (lg and up), where the lanyard covers the whole hero. */
+function useIsDesktop() {
+    const [desktop, setDesktop] = useState(false);
+    useEffect(() => {
+        const mq = window.matchMedia('(min-width: 1024px)');
+        const update = () => setDesktop(mq.matches);
+        update();
+        mq.addEventListener('change', update);
+        return () => mq.removeEventListener('change', update);
+    }, []);
+    return desktop;
+}
+
 function Hero() {
     const lenis = useLenis();
-    const [flipped, setFlipped] = useState(false);
-
-    useEffect(() => {
-        const t = setInterval(() => setFlipped((f) => !f), 5000);
-        return () => clearInterval(t);
-    }, []);
+    const isDesktop = useIsDesktop();
 
     return (
-        <section id="home" className="relative flex min-h-screen items-center overflow-hidden">
-            <div className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black_30%,transparent_75%)]" />
+        <section id="home" className="relative flex min-h-screen flex-col justify-center overflow-hidden lg:flex-row lg:items-center">
             <div className="pointer-events-none absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-[#7C4DFF]/20 blur-[120px]" />
 
-            <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-6 py-24 md:px-12 lg:grid-cols-[1.3fr_1fr]">
+            <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 px-6 py-24 md:px-12 lg:grid-cols-[1.3fr_1fr]">
                 <div>
                     {current && (
                         <motion.p
@@ -72,11 +85,11 @@ function Hero() {
                     />
                     <motion.p {...rise(0.2)} className="max-w-xl text-lg leading-relaxed text-gray-600 dark:text-gray-400 md:text-xl">
                         Software developer building fast, accessible products, from{' '}
-                        <span className="text-gray-900 dark:text-white">Django backends</span> to{' '}
+                        <span className="text-gray-900 dark:text-white">Python Django backends</span> to{' '}
                         <span className="text-gray-900 dark:text-white">React &amp; native apps</span>.
                     </motion.p>
 
-                    <motion.div {...rise(0.3)} className="mt-10 flex flex-col gap-4 sm:flex-row">
+                    <motion.div {...rise(0.3)} className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
                         <button
                             type="button"
                             onClick={() => lenis?.scrollTo('#contact', { duration: 1.6 })}
@@ -100,32 +113,32 @@ function Hero() {
                     </motion.dl> */}
                 </div>
 
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.94, rotate: -2 }}
-                    animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                    transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative mx-auto w-full max-w-[360px] [perspective:1200px]"
-                >
-                    <div className="absolute -inset-3 rounded-[2rem] border border-dashed border-[#7C4DFF]/30" />
-                    <button
-                        type="button"
-                        aria-label="Flip profile picture"
-                        onClick={() => setFlipped((f) => !f)}
-                        className="relative block aspect-[4/5] w-full transition-transform duration-700 [transform-style:preserve-3d]"
-                        style={{ transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
-                    >
-                        <span className="absolute inset-0 overflow-hidden rounded-3xl shadow-2xl shadow-[#7C4DFF]/20 [backface-visibility:hidden]">
-                            <Image src="/profile.jpg" alt="Amal Thilakan" fill priority sizes="360px" className="object-cover object-[center_top]" />
-                        </span>
-                        <span className="absolute inset-0 overflow-hidden rounded-3xl bg-gray-100 shadow-2xl [backface-visibility:hidden] [transform:rotateY(180deg)] dark:bg-zinc-800">
-                            <Image src="/amal_animated.png" alt="Amal Thilakan illustrated" fill sizes="360px" className="object-cover object-[center_top]" />
-                        </span>
-                    </button>
-                    <span className="absolute -bottom-4 -right-4 rounded-2xl border border-gray-200 bg-white px-4 py-2 font-mono text-xs shadow-lg dark:border-white/10 dark:bg-zinc-900">
-                        <span className="text-[#7C4DFF]">●</span> Kerala, India
-                    </span>
-                </motion.div>
             </div>
+
+            {/* 3D lanyard badge: drag, throw or click to flip (front: photo, back: illustration).
+                Desktop: the canvas covers the whole hero (behind the text, z-0 vs z-10) so the card
+                can swing anywhere without clipping. passThrough lets it be grabbed through the text,
+                while links and buttons above it keep working. */}
+            <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="relative h-[520px] w-full lg:pointer-events-none lg:absolute lg:inset-0 lg:z-0 lg:h-auto"
+            >
+                <Lanyard
+                    frontImage="/profile.jpg"
+                    backImage="/amal_animated.png"
+                    imageFit="cover"
+                    orientation="portrait"
+                    finish="glossy"
+                    strapColor="#7C4DFF"
+                    metal="silver"
+                    size={0.6}
+                    strapLength={0.5}
+                    anchor={isDesktop ? 0.76 : 'center'}
+                    passThrough
+                />
+            </motion.div>
         </section>
     );
 }

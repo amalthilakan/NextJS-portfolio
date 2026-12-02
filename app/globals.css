@@ -120,7 +120,7 @@
   body {
     @apply bg-background text-foreground;
   }
-  
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 72px;
@@ -138,13 +138,15 @@
     mix-blend-mode: normal;
 }
 
-* {
+/* Hide the system cursor only while an animated cursor is enabled (admin → Settings). */
+.custom-cursor,
+.custom-cursor * {
   cursor: none !important;
 }
 
-input,
-textarea,
-select {
+.custom-cursor input,
+.custom-cursor textarea,
+.custom-cursor select {
   cursor: text !important;
 }
 
@@ -183,4 +185,43 @@ a:focus-visible {
 
 .dark .bg-dots {
   background-image: radial-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1px);
+}
+
+/* ---- Retractable sidebar ----
+   State lives on <html data-sidebar="collapsed">, set before paint by the
+   inline script in app/layout.tsx, so there is no flash on load. */
+:root {
+  --sidebar-w: 15rem;
+}
+
+html[data-sidebar='collapsed'] {
+  --sidebar-w: 4.5rem;
+}
+
+html[data-sidebar='collapsed'] .sidebar-full,
+html:not([data-sidebar='collapsed']) .sidebar-rail {
+  display: none;
+}
+
+.sidebar-full,
+.sidebar-rail {
+  animation: sidebar-fade 0.25s ease 0.12s both;
+}
+
+@keyframes sidebar-fade {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-full,
+  .sidebar-rail {
+    animation: none;
+  }
 }

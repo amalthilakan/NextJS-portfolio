@@ -480,6 +480,16 @@ const CURSOR_OPTIONS: { id: CursorType; name: string; description: string; previ
             </span>
         ),
     },
+    {
+        id: 'none',
+        name: 'Off',
+        description: 'No animated cursor. Visitors see their normal system pointer.',
+        preview: (
+            <svg viewBox="0 0 24 24" className="h-7 w-7" fill="white" stroke="black" strokeWidth="1.5" aria-hidden="true">
+                <path d="M5 3v16l4.5-4.5 3 6.5 2.5-1-3-6.5H18z" />
+            </svg>
+        ),
+    },
 ];
 
 function SettingsEditor() {
@@ -533,7 +543,7 @@ function SettingsEditor() {
                     </Button>
                 </div>
             </div>
-            <div role="radiogroup" aria-label="Cursor type" className="grid gap-4 sm:grid-cols-2">
+            <div role="radiogroup" aria-label="Cursor type" className="grid gap-4 sm:grid-cols-3">
                 {CURSOR_OPTIONS.map((opt) => {
                     const selected = settings.cursor === opt.id;
                     return (

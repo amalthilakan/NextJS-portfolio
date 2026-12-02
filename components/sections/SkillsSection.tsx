@@ -23,7 +23,7 @@ export default function SkillsSection() {
                     {groups.map((group, gi) => (
                         <motion.div
                             key={group.id}
-                            className="group/card relative overflow-hidden rounded-3xl border border-gray-200 bg-white/60 p-7 transition-colors hover:border-[#7C4DFF]/40 dark:border-white/10 dark:bg-white/[0.02]"
+                            className="group/card relative overflow-hidden rounded-3xl border border-gray-200 bg-white/90 backdrop-blur-sm p-7 transition-colors hover:border-[#7C4DFF]/40 dark:border-white/10 dark:bg-[#111114]/90"
                             initial={{ opacity: 0 }}
                             whileInView={{ opacity: 1 }}
                             viewport={{ once: true, margin: '-40px' }}

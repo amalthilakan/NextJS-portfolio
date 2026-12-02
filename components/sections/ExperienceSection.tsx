@@ -44,7 +44,7 @@ export default function ExperienceSection() {
                                     )}
                                 </div>
 
-                                <div className="rounded-3xl border border-gray-200 bg-white/60 p-6 transition-colors hover:border-[#7C4DFF]/40 dark:border-white/10 dark:bg-white/[0.02] md:p-7">
+                                <div className="rounded-3xl border border-gray-200 bg-white/90 backdrop-blur-sm p-6 transition-colors hover:border-[#7C4DFF]/40 dark:border-white/10 dark:bg-[#111114]/90 md:p-7">
                                     <p className="mb-2 font-mono text-xs text-gray-500 md:hidden">{exp.duration}</p>
                                     <h3 className="text-xl font-bold text-gray-900 dark:text-white">{exp.role}</h3>
                                     <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">

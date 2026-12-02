@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import Sidebar from '@/components/Sidebar';
 import SiteCursor from '@/components/SiteCursor';
+import GridBackground from '@/components/GridBackground';
 import type { SiteSettings } from '@/lib/portfolio-types';
 import settingsData from '@/data/settings.json';
 
@@ -37,6 +38,11 @@ export default function RootLayout({
             __html: `
               (function() {
                 try {
+                  if (localStorage.getItem('sidebar') === 'collapsed') {
+                    document.documentElement.setAttribute('data-sidebar', 'collapsed');
+                  }
+                } catch (e) {}
+                try {
                   var localTheme = localStorage.getItem('theme');
                   var supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
                   if (localTheme === 'dark' || (!localTheme && supportDarkMode)) {
@@ -50,16 +56,17 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.className} bg-[#fafafa] dark:bg-[#09090b] text-gray-900 dark:text-gray-100 min-h-screen flex flex-col cursor-none`}>
+      <body className={`${inter.className} bg-[#fafafa] dark:bg-[#09090b] text-gray-900 dark:text-gray-100 min-h-screen flex flex-col ${settings.cursor !== 'none' ? 'custom-cursor' : ''}`}>
         <ErrorBoundary>
           <Toaster position="top-center" toastOptions={{
             style: { background: '#1a1a1a', color: '#fff' },
             error: { duration: 4000 },
           }} />
+          <GridBackground />
           <SiteCursor type={settings.cursor} />
           <Sidebar />
           <SmoothScroller>
-            <main className="grow w-full flex flex-col pt-14 lg:pt-0 lg:pl-72">
+            <main className="relative z-[1] grow w-full flex flex-col pt-14 lg:pt-0 lg:pl-(--sidebar-w) lg:transition-[padding] lg:duration-300">
               {children}
             </main>
           </SmoothScroller>

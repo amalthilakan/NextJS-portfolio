@@ -34,7 +34,7 @@ export default function ProjectsSection() {
                             <motion.article
                                 key={project.id}
                                 className={cn(
-                                    'group relative flex flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white/60 transition-colors hover:border-[#7C4DFF]/50 dark:border-white/10 dark:bg-white/[0.02]',
+                                    'group relative flex flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white/90 backdrop-blur-sm transition-colors hover:border-[#7C4DFF]/50 dark:border-white/10 dark:bg-[#111114]/90',
                                     featured && 'md:col-span-2 md:flex-row'
                                 )}
                                 initial={{ opacity: 0, y: 30 }}

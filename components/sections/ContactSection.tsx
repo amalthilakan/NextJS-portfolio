@@ -18,7 +18,7 @@ const inputCls =
 const labelCls = 'mb-2 block font-mono text-xs uppercase tracking-widest text-gray-500';
 
 const cardLink =
-    'group flex items-center gap-4 rounded-2xl border border-gray-200 p-5 transition-colors hover:border-[#7C4DFF]/50 dark:border-white/10';
+    'group flex items-center gap-4 rounded-2xl border border-gray-200 bg-white/90 p-5 backdrop-blur-sm transition-colors hover:border-[#7C4DFF]/50 dark:border-white/10 dark:bg-[#111114]/90';
 
 const socialLink =
     'rounded-xl border border-gray-200 p-3 transition-all hover:-translate-y-0.5 hover:border-[#7C4DFF] hover:text-[#7C4DFF] dark:border-white/10';
@@ -93,7 +93,7 @@ export default function ContactSection() {
                     <motion.div
                         {...slideInRight}
                         transition={{ delay: 0.2 }}
-                        className="rounded-3xl border border-gray-200 bg-white/70 p-8 backdrop-blur dark:border-white/10 dark:bg-white/[0.02] md:p-10"
+                        className="rounded-3xl border border-gray-200 bg-white/90 p-8 backdrop-blur-sm dark:border-white/10 dark:bg-[#111114]/90 md:p-10"
                     >
                         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                             <div className="grid gap-6 sm:grid-cols-2">
