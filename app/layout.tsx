@@ -1,8 +1,12 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
-import Navbar from '@/components/Navbar';
-import { SmoothCursor } from "@/components/ui/smooth-cursor";
+import Sidebar from '@/components/Sidebar';
+import SiteCursor from '@/components/SiteCursor';
+import type { SiteSettings } from '@/lib/portfolio-types';
+import settingsData from '@/data/settings.json';
+
+const settings = settingsData as SiteSettings;
 import SmoothScroller from "@/components/SmoothScroller";
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Toaster } from 'react-hot-toast';
@@ -46,16 +50,16 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.className} bg-gray-50 dark:bg-[#0a0a0a] text-gray-900 dark:text-gray-100 min-h-screen flex flex-col cursor-none`}>
+      <body className={`${inter.className} bg-[#fafafa] dark:bg-[#09090b] text-gray-900 dark:text-gray-100 min-h-screen flex flex-col cursor-none`}>
         <ErrorBoundary>
           <Toaster position="top-center" toastOptions={{
             style: { background: '#1a1a1a', color: '#fff' },
             error: { duration: 4000 },
           }} />
-          <SmoothCursor />
-          <Navbar />
+          <SiteCursor type={settings.cursor} />
+          <Sidebar />
           <SmoothScroller>
-            <main className="grow w-full flex flex-col">
+            <main className="grow w-full flex flex-col pt-14 lg:pt-0 lg:pl-72">
               {children}
             </main>
           </SmoothScroller>

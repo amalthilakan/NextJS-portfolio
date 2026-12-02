@@ -1,110 +1,86 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { fadeInDown, fadeIn, fadeInUp, slideInLeft } from '@/lib/animations';
-import { CardSkeleton } from '@/components/SkeletonCard';
+import { HiOutlineAcademicCap } from 'react-icons/hi';
+import SectionHeader from '@/components/SectionHeader';
 
 const education = [
     {
-        degree: "Master of Computer Science (Data Science)",
-        institution: "Cochin University of Science and Technology",
-        year: "2022 – 2024"
+        degree: 'Master of Computer Science (Data Science)',
+        institution: 'Cochin University of Science and Technology',
+        year: '2022 – 2024',
     },
     {
-        degree: "Bachelor of Computer Applications",
-        institution: "Mahatma Gandhi University",
-        year: "2018 – 2021"
+        degree: 'Bachelor of Computer Applications',
+        institution: 'Mahatma Gandhi University',
+        year: '2018 – 2021',
     },
     {
-        degree: "Higher Secondary Education",
-        institution: "Kasturba English Medium School",
-        year: "2016 – 2018"
-    }
+        degree: 'Higher Secondary Education',
+        institution: 'Kasturba English Medium School',
+        year: '2016 – 2018',
+    },
 ];
 
+const traits = ['Full-stack web', 'Android & React Native', 'Machine learning', 'Databases'];
+
 export default function AboutSection() {
-    const [isLoading, setIsLoading] = useState(true);
-
-    useEffect(() => {
-        const timer = setTimeout(() => setIsLoading(false), 100);
-        return () => clearTimeout(timer);
-    }, []);
-
     return (
-        <section id="about" className="py-20">
-            <div className="max-w-4xl mx-auto px-6">
-                <motion.h1
-                    className="text-4xl font-bold mb-8 text-center"
-                    initial="initial"
-                    whileInView="animate"
-                    viewport={{ once: true, margin: "-20px" }}
-                    variants={fadeInDown}
-                >
-                    About Me
-                </motion.h1>
+        <section id="about" className="border-t border-gray-200 py-28 dark:border-white/10">
+            <div className="mx-auto max-w-6xl px-6 md:px-12">
+                <SectionHeader index="01" label="about" title={<>A developer who likes <span className="text-[#7C4DFF]">both ends</span> of the stack.</>} />
 
-                {isLoading ? (
-                    <div className="space-y-6">
-                        <CardSkeleton />
-                        <div className="h-8 w-32 bg-gray-300/20 dark:bg-gray-300/10 rounded animate-pulse" />
-                        <CardSkeleton />
-                        <CardSkeleton />
-                        <CardSkeleton />
-                    </div>
-                ) : (
-                    <>
-                        {/* Bio Section */}
-                        <motion.div
-                            className="bg-white/5 dark:bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-gray-200 dark:border-white/10 mb-12"
-                            initial="initial"
-                            whileInView="animate"
-                            viewport={{ once: true, margin: "-20px" }}
-                            variants={fadeIn}
-                            transition={{ delay: 0.2 }}
-                        >
-                            <p className="text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-                                I am a Data Science Post Graduate with expertise in programming, database administration, web designing, and Android development.
-                                I possess strong creative and analytical skills with a proven ability to work collaboratively, pay attention to detail, and solve problems effectively.
-                                My journey involves mastering various technologies from full-stack web development to machine learning algorithms.
-                            </p>
-                        </motion.div>
-
-                        {/* Education Section */}
-                        <motion.h2
-                            id="education"
-                            className="text-2xl font-bold mb-6 text-[#7C4DFF]"
-                            initial="initial"
-                            whileInView="animate"
-                            viewport={{ once: true, margin: "-20px" }}
-                            variants={slideInLeft}
-                            transition={{ delay: 0.3 }}
-                        >
-                            Education
-                        </motion.h2>
-                        <div className="space-y-6">
-                            {education.map((edu, index) => (
-                                <motion.div
-                                    key={index}
-                                    className="flex flex-col md:flex-row md:items-center justify-between p-6 bg-white/5 rounded-xl border border-gray-200 dark:border-white/10 hover:border-[#7C4DFF]/50 transition-colors"
-                                    initial="initial"
-                                    whileInView="animate"
-                                    viewport={{ once: true, margin: "-20px" }}
-                                    variants={fadeInUp}
-                                    transition={{ delay: 0.4 + index * 0.1 }}
+                <div className="grid gap-16 lg:grid-cols-[1.2fr_1fr]">
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: '-60px' }}
+                        transition={{ duration: 0.5 }}
+                    >
+                        <p className="text-xl leading-relaxed text-gray-700 dark:text-gray-300">
+                            I am a Data Science post graduate with expertise in programming, database administration,
+                            web design and Android development.
+                        </p>
+                        <p className="mt-6 leading-relaxed text-gray-600 dark:text-gray-400">
+                            I bring strong creative and analytical skills, work well in a team, pay attention to detail and
+                            enjoy solving problems. My journey runs from full-stack web development to machine learning
+                            algorithms.
+                        </p>
+                        <ul className="mt-10 flex flex-wrap gap-2">
+                            {traits.map((t) => (
+                                <li
+                                    key={t}
+                                    className="rounded-full border border-gray-200 px-4 py-1.5 font-mono text-xs text-gray-600 dark:border-white/10 dark:text-gray-300"
                                 >
-                                    <div>
-                                        <h3 className="text-xl font-semibold">{edu.degree}</h3>
-                                        <p className="text-gray-500 dark:text-gray-400">{edu.institution}</p>
-                                    </div>
-                                    <span className="mt-2 md:mt-0 px-4 py-1 bg-[#7C4DFF]/10 text-[#7C4DFF] rounded-full text-sm font-medium">
-                                        {edu.year}
-                                    </span>
-                                </motion.div>
+                                    {t}
+                                </li>
                             ))}
-                        </div>
-                    </>
-                )}
+                        </ul>
+                    </motion.div>
+
+                    <div>
+                        <h3 className="mb-6 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-gray-500">
+                            <HiOutlineAcademicCap className="text-base text-[#7C4DFF]" /> Education
+                        </h3>
+                        <ol className="relative space-y-8 border-l border-gray-200 pl-8 dark:border-white/10">
+                            {education.map((edu, i) => (
+                                <motion.li
+                                    key={edu.degree}
+                                    className="relative"
+                                    initial={{ opacity: 0, x: 20 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    viewport={{ once: true, margin: '-40px' }}
+                                    transition={{ duration: 0.45, delay: i * 0.1 }}
+                                >
+                                    <span className="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-[#7C4DFF] bg-[#fafafa] dark:bg-[#09090b]" />
+                                    <p className="font-mono text-xs text-[#7C4DFF]">{edu.year}</p>
+                                    <p className="mt-1 text-lg font-semibold text-gray-900 dark:text-white">{edu.degree}</p>
+                                    <p className="text-sm text-gray-500 dark:text-gray-400">{edu.institution}</p>
+                                </motion.li>
+                            ))}
+                        </ol>
+                    </div>
+                </div>
             </div>
         </section>
     );

@@ -4,11 +4,24 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
-import SuccessModal from '@/components/SuccessModal';
-import { sendEmail } from '@/app/actions/sendEmail';
+import { HiArrowRight } from 'react-icons/hi';
 import { FaGithub, FaLinkedin, FaEnvelope, FaPhone } from 'react-icons/fa';
+import SuccessModal from '@/components/SuccessModal';
+import SectionHeader from '@/components/SectionHeader';
+import { sendEmail } from '@/app/actions/sendEmail';
 import { ContactFormData } from '@/types/contact';
-import { fadeInDown, slideInLeft, slideInRight } from '@/lib/animations';
+import { slideInLeft, slideInRight } from '@/lib/animations';
+
+const inputCls =
+    'w-full rounded-xl border border-gray-200 bg-white px-4 py-3 outline-none transition-all placeholder:text-gray-400 focus:border-[#7C4DFF] focus:ring-4 focus:ring-[#7C4DFF]/10 dark:border-white/10 dark:bg-white/[0.03]';
+
+const labelCls = 'mb-2 block font-mono text-xs uppercase tracking-widest text-gray-500';
+
+const cardLink =
+    'group flex items-center gap-4 rounded-2xl border border-gray-200 p-5 transition-colors hover:border-[#7C4DFF]/50 dark:border-white/10';
+
+const socialLink =
+    'rounded-xl border border-gray-200 p-3 transition-all hover:-translate-y-0.5 hover:border-[#7C4DFF] hover:text-[#7C4DFF] dark:border-white/10';
 
 export default function ContactSection() {
     const { register, handleSubmit, reset, formState: { errors } } = useForm<ContactFormData>();
@@ -34,128 +47,92 @@ export default function ContactSection() {
             toast.error(result.error || 'Failed to send email. Please try again.');
         }
     };
+
     return (
-        <section id="contact" className="py-20">
-            <div className="max-w-4xl mx-auto px-6">
-                <motion.h1
-                    className="text-4xl font-bold mb-12 text-center"
-                    {...fadeInDown}
-                >
-                    Get In Touch
-                </motion.h1>
+        <section id="contact" className="relative overflow-hidden border-t border-gray-200 py-28 dark:border-white/10">
+            <div className="pointer-events-none absolute -bottom-40 -right-40 h-[480px] w-[480px] rounded-full bg-[#7C4DFF]/15 blur-[120px]" />
+            <div className="relative mx-auto max-w-6xl px-6 md:px-12">
+                <SectionHeader
+                    index="05"
+                    label="contact"
+                    title={<>Let&apos;s build something <span className="text-[#7C4DFF]">together.</span></>}
+                    description="I'm always open to discussing new projects, creative ideas or opportunities to be part of your vision."
+                />
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                    {/* Contact Info */}
-                    <motion.div
-                        {...slideInLeft}
-                        transition={{ delay: 0.2 }}
-                        className="space-y-8"
-                    >
-                        <h2 className="text-2xl font-bold mb-6">Contact Information</h2>
-                        <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-                            I&apos;m always open to discussing new projects, creative ideas or opportunities to be part of your visions.
-                        </p>
-
-                        <div className="space-y-6">
-                            <div className="flex items-center gap-4">
-                                <div className="p-4 bg-[#7C4DFF]/10 text-[#7C4DFF] rounded-full">
-                                    <FaPhone size={20} />
-                                </div>
-                                <div>
-                                    <h3 className="font-semibold">Phone</h3>
-                                    <p className="text-gray-500 dark:text-gray-400">8921654839</p>
-                                </div>
-                            </div>
-
-                            <div className="flex items-center gap-4">
-                                <div className="p-4 bg-[#7C4DFF]/10 text-[#7C4DFF] rounded-full">
-                                    <FaEnvelope size={20} />
-                                </div>
-                                <div>
-                                    <h3 className="font-semibold">Email</h3>
-                                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=amalthilakan111@gmail.com" target="_blank" rel="noopener noreferrer" className="text-gray-500 dark:text-gray-400 hover:text-[#7C4DFF] transition-colors">
-                                        amalthilakan111@gmail.com
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="pt-8">
-                            <h3 className="text-xl font-bold mb-4">Follow Me</h3>
-                            <div className="flex gap-4">
-                                <a
-                                    href="https://github.com/amalthilakan"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="p-3 bg-white/5 border border-gray-200 dark:border-white/10 rounded-full hover:bg-[#7C4DFF] hover:text-white transition-all hover:scale-110"
-                                    aria-label="Visit GitHub profile"
-                                >
-                                    <FaGithub size={24} aria-hidden="true" />
-                                </a>
-                                {/* Add LinkedIn if available */}
-                                <a
-                                    href="https://linkedin.com/in/amalthilakan"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="p-3 bg-white/5 border border-gray-200 dark:border-white/10 rounded-full hover:bg-[#0077b5] hover:text-white transition-all hover:scale-110"
-                                    aria-label="Visit LinkedIn profile"
-                                >
-                                    <FaLinkedin size={24} aria-hidden="true" />
-                                </a>
-                            </div>
+                <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+                    <motion.div {...slideInLeft} transition={{ delay: 0.1 }} className="space-y-4">
+                        <a
+                            href="https://mail.google.com/mail/?view=cm&fs=1&to=amalthilakan111@gmail.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={cardLink}
+                        >
+                            <span className="rounded-xl bg-[#7C4DFF]/10 p-3 text-[#7C4DFF]"><FaEnvelope size={18} /></span>
+                            <span className="min-w-0">
+                                <span className="block font-mono text-[11px] uppercase tracking-widest text-gray-500">Email</span>
+                                <span className="block truncate font-medium text-gray-900 group-hover:text-[#7C4DFF] dark:text-white">amalthilakan111@gmail.com</span>
+                            </span>
+                        </a>
+                        <a href="tel:+918921654839" className={cardLink}>
+                            <span className="rounded-xl bg-[#7C4DFF]/10 p-3 text-[#7C4DFF]"><FaPhone size={18} /></span>
+                            <span>
+                                <span className="block font-mono text-[11px] uppercase tracking-widest text-gray-500">Phone</span>
+                                <span className="block font-medium text-gray-900 group-hover:text-[#7C4DFF] dark:text-white">8921654839</span>
+                            </span>
+                        </a>
+                        <div className="flex gap-3 pt-4">
+                            <a href="https://github.com/amalthilakan" target="_blank" rel="noopener noreferrer" className={socialLink} aria-label="Visit GitHub profile">
+                                <FaGithub size={20} aria-hidden="true" />
+                            </a>
+                            <a href="https://linkedin.com/in/amalthilakan" target="_blank" rel="noopener noreferrer" className={socialLink} aria-label="Visit LinkedIn profile">
+                                <FaLinkedin size={20} aria-hidden="true" />
+                            </a>
                         </div>
                     </motion.div>
 
-                    {/* Contact Form */}
                     <motion.div
                         {...slideInRight}
-                        transition={{ delay: 0.4 }}
-                        className="bg-white/5 dark:bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-gray-200 dark:border-white/10"
+                        transition={{ delay: 0.2 }}
+                        className="rounded-3xl border border-gray-200 bg-white/70 p-8 backdrop-blur dark:border-white/10 dark:bg-white/[0.02] md:p-10"
                     >
                         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-                            <div>
-                                <label htmlFor="contact-name" className="block text-sm font-medium mb-2">Name</label>
-                                <input
-                                    id="contact-name"
-                                    {...register("name", { required: true })}
-                                    className="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-white/10 focus:border-[#7C4DFF] focus:ring-1 focus:ring-[#7C4DFF] outline-none transition-all"
-                                    placeholder="Your Name"
-                                />
-                                {errors.name && <span className="text-red-500 text-sm">This field is required</span>}
+                            <div className="grid gap-6 sm:grid-cols-2">
+                                <div>
+                                    <label htmlFor="contact-name" className={labelCls}>Name</label>
+                                    <input id="contact-name" {...register('name', { required: true })} className={inputCls} placeholder="Your name" />
+                                    {errors.name && <span className="text-sm text-red-500">This field is required</span>}
+                                </div>
+                                <div>
+                                    <label htmlFor="contact-email" className={labelCls}>Email</label>
+                                    <input
+                                        id="contact-email"
+                                        {...register('email', { required: true, pattern: /^\S+@\S+$/i })}
+                                        className={inputCls}
+                                        placeholder="you@email.com"
+                                    />
+                                    {errors.email && <span className="text-sm text-red-500">Valid email is required</span>}
+                                </div>
                             </div>
-
                             <div>
-                                <label htmlFor="contact-email" className="block text-sm font-medium mb-2">Email</label>
-                                <input
-                                    id="contact-email"
-                                    {...register("email", { required: true, pattern: /^\S+@\S+$/i })}
-                                    className="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-white/10 focus:border-[#7C4DFF] focus:ring-1 focus:ring-[#7C4DFF] outline-none transition-all"
-                                    placeholder="your@email.com"
-                                />
-                                {errors.email && <span className="text-red-500 text-sm">Valid email is required</span>}
-                            </div>
-
-                            <div>
-                                <label htmlFor="contact-message" className="block text-sm font-medium mb-2">Message</label>
+                                <label htmlFor="contact-message" className={labelCls}>Message</label>
                                 <textarea
                                     id="contact-message"
-                                    {...register("message", { required: true })}
-                                    rows={4}
-                                    className="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-white/10 focus:border-[#7C4DFF] focus:ring-1 focus:ring-[#7C4DFF] outline-none transition-all resize-none"
-                                    placeholder="Your message..."
-                                ></textarea>
-                                {errors.message && <span className="text-red-500 text-sm">This field is required</span>}
+                                    {...register('message', { required: true })}
+                                    rows={5}
+                                    className={`${inputCls} resize-none`}
+                                    placeholder="Tell me about your project…"
+                                />
+                                {errors.message && <span className="text-sm text-red-500">This field is required</span>}
                             </div>
-
                             <button
                                 type="submit"
                                 disabled={isSending}
-                                className="w-full py-3 px-6 bg-[#7C4DFF] text-white font-bold rounded-lg hover:bg-[#6c42e0] transition-colors shadow-lg shadow-[#7C4DFF]/30 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center"
+                                className="group flex w-full items-center justify-center gap-2 rounded-xl bg-[#7C4DFF] px-6 py-3.5 font-semibold text-white shadow-lg shadow-[#7C4DFF]/30 transition-colors hover:bg-[#6c42e0] disabled:cursor-not-allowed disabled:opacity-70"
                             >
                                 {isSending ? (
-                                    <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                                    <span className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
                                 ) : (
-                                    "Send Message"
+                                    <>Send message <HiArrowRight className="transition-transform group-hover:translate-x-1" /></>
                                 )}
                             </button>
                         </form>
