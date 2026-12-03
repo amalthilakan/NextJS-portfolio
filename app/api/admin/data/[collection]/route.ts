@@ -3,6 +3,7 @@ import path from 'path';
 import { NextResponse } from 'next/server';
 import { guardAdmin, DATA_DIR } from '@/lib/admin-guard';
 import { COLLECTIONS, type CollectionName } from '@/lib/portfolio-types';
+import { collectImagePaths, removeUnusedImages } from '@/lib/admin-cleanup';
 
 type Ctx = { params: Promise<{ collection: string }> };
 
@@ -44,6 +45,11 @@ export async function PUT(req: Request, { params }: Ctx) {
         return NextResponse.json({ error: 'Every item needs a unique, non-empty id' }, { status: 400 });
     }
 
+    // Remember which images this collection used, so replaced ones can be removed after saving.
+    const before = collectImagePaths(JSON.parse(await fs.readFile(file, 'utf-8').catch(() => '[]')));
+
     await fs.writeFile(file, JSON.stringify(body, null, 2) + '\n', 'utf-8');
-    return NextResponse.json({ ok: true });
+
+    const removed = await removeUnusedImages(before);
+    return NextResponse.json({ ok: true, removed });
 }
