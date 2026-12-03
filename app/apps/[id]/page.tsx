@@ -86,6 +86,8 @@ export default async function AppDetailPage({ params }: Props) {
     const faq = app.faq?.filter((q) => q.title) ?? [];
     const stats = app.stats?.filter((s) => s.label || s.value) ?? [];
     const version = app.version.replace(/^v/i, '');
+    // Web apps / store links: nothing to download, so the wording changes to "Get it".
+    const linksOnly = downloads.length > 0 && downloads.every((d) => !isLocalFile(d.url));
 
     // Per-app accent, used through var(--app-accent) by every accent class on this page.
     const theme = { '--app-accent': app.accent || '#7C4DFF', '--app-accent-ink': app.accentInk || '#ffffff' } as CSSProperties;
@@ -100,7 +102,7 @@ export default async function AppDetailPage({ params }: Props) {
                         {app.name}
                     </div>
                     <nav aria-label="On this page" className="flex items-center gap-5 text-sm text-gray-500">
-                        {downloads.length > 0 && <a href="#download" className="hover:text-gray-900 dark:hover:text-white">Download</a>}
+                        {downloads.length > 0 && <a href="#download" className="hover:text-gray-900 dark:hover:text-white">{linksOnly ? 'Get it' : 'Download'}</a>}
                         {steps.length > 0 && <a href="#setup" className="hover:text-gray-900 dark:hover:text-white">Setup</a>}
                         {faq.length > 0 && <a href="#help" className="hover:text-gray-900 dark:hover:text-white">Help</a>}
                         <Link href="/apps" className="inline-flex items-center gap-1.5 hover:text-(--app-accent)">
@@ -120,7 +122,7 @@ export default async function AppDetailPage({ params }: Props) {
                         <div className="mt-7 flex flex-wrap gap-2.5">
                             {downloads.length > 0 && (
                                 <a href="#download" className="inline-flex items-center gap-2 rounded-full border border-(--app-accent) bg-(--app-accent) px-4 py-2 text-sm font-semibold text-(--app-accent-ink)">
-                                    Download free
+                                    {linksOnly ? 'Get started' : 'Download free'}
                                 </a>
                             )}
                             {steps.length > 0 && (
@@ -160,8 +162,8 @@ export default async function AppDetailPage({ params }: Props) {
                     <section id="download" className="scroll-mt-20">
                         <SectionHead
                             eyebrow={version ? `Version ${version}` : undefined}
-                            title={downloads.length > 1 ? 'Download' : `Download ${app.name}`}
-                            text={downloads.length > 1 ? `Get ${app.name} for ${platforms.join(' and ') || 'your devices'}. Free, no account, no ads.` : undefined}
+                            title={linksOnly ? `Get ${app.name}` : downloads.length > 1 ? 'Download' : `Download ${app.name}`}
+                            text={!linksOnly && downloads.length > 1 ? `Get ${app.name} for ${platforms.join(' and ') || 'your devices'}. Free, no account, no ads.` : undefined}
                         />
                         <div className="grid gap-5 md:grid-cols-2">
                             {downloads.map((d) => {

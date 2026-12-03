@@ -246,5 +246,121 @@
         "text": "FoodPin is Android-only for now."
       }
     ]
+  },
+  {
+    "id": "valorank",
+    "name": "Valorank",
+    "tagline": "A live Valorant rank overlay for your stream",
+    "description": "Valorank turns your Riot ID into a live rank overlay for OBS. It shows your current rank, RR and recent RR changes in a card tinted to your rank, and refreshes by itself while you stream.",
+    "icon": "/apps/valorank/icon.svg",
+    "platforms": [
+      "Web"
+    ],
+    "version": "1.0.0",
+    "accent": "#ff4655",
+    "accentInk": "#ffffff",
+    "eyebrow": "Web · OBS browser source",
+    "headline": "Your *Valorant rank*, live on stream.",
+    "stats": [
+      {
+        "label": "Overlay size",
+        "value": "400 × 150"
+      },
+      {
+        "label": "Refreshes",
+        "value": "every 3 min"
+      },
+      {
+        "label": "Regions",
+        "value": "AP · NA · EU · KR · BR · LATAM"
+      }
+    ],
+    "downloads": [
+      {
+        "label": "View on GitHub",
+        "url": "https://github.com/amalthilakan/valorank",
+        "platform": "web",
+        "title": "Valorank on GitHub",
+        "subtitle": "Run it yourself or deploy it",
+        "system": "Any browser, plus OBS Studio for the overlay",
+        "file": "Next.js app",
+        "install": "npm install, then npm run dev",
+        "note": "The full source code. Clone it to run your own copy."
+      },
+      {
+        "label": "Open Valorank",
+        "url": "https://valorank-delta.vercel.app/",
+        "platform": "web",
+        "title": "Valorank on the web",
+        "subtitle": "Generate your overlay URL in the browser",
+        "system": "Any browser, plus OBS Studio for the overlay",
+        "file": "valorank-delta.vercel.app",
+        "install": "None. Open the site and enter your Riot ID.",
+        "note": "Valorank is a fan project and isn't affiliated with or endorsed by Riot Games."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Enter your Riot ID",
+        "text": "Type your name and tagline (the part after #) and pick your region."
+      },
+      {
+        "title": "Generate the URL",
+        "text": "Press Generate Overlay URL, then Copy."
+      },
+      {
+        "title": "Add it to OBS",
+        "text": "Add a Browser Source, paste the URL, and set the width to 400 and the height to 150."
+      },
+      {
+        "title": "Go live",
+        "text": "The overlay updates on its own every 3 minutes while you play."
+      }
+    ],
+    "features": [
+      {
+        "title": "Live rank and RR",
+        "text": "Shows your current rank with its official rank icon and your RR."
+      },
+      {
+        "title": "Rank-coloured card",
+        "text": "The glass card takes on your rank's colour, from Iron through to Radiant."
+      },
+      {
+        "title": "Last match change",
+        "text": "See how much RR your last match gained or lost."
+      },
+      {
+        "title": "Match history",
+        "text": "Keeps your last three RR changes, remembered by the browser source between streams."
+      },
+      {
+        "title": "Auto refresh",
+        "text": "Checks for a new rank every 3 minutes, so there's nothing to click while you play."
+      },
+      {
+        "title": "Six regions",
+        "text": "Works for Asia Pacific, North America, Europe, Korea, Brazil and Latin America."
+      },
+      {
+        "title": "No login",
+        "text": "Just your Riot ID. No account and no Riot password."
+      }
+    ],
+    "faq": [
+      {
+        "title": "The overlay shows an error",
+        "text": "Check the name, tagline and region in the URL. Rank data comes from a third-party MMR service, so if that service is down the overlay will show an error until it comes back."
+      },
+      {
+        "title": "The match history is empty",
+        "text": "It fills in as you play: each new RR change is added after a match. It's stored in the OBS browser source, so clearing that source's cache resets it."
+      },
+      {
+        "title": "Is this made by Riot?",
+        "text": "No. Valorank is a fan project and isn't affiliated with or endorsed by Riot Games."
+      }
+    ],
+    "sourceUrl": "https://github.com/amalthilakan/valorank"
   }
 ]
