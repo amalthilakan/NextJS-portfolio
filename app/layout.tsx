@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import Sidebar from '@/components/Sidebar';
+import Footer from '@/components/Footer';
 import SiteCursor from '@/components/SiteCursor';
 import GridBackground from '@/components/GridBackground';
 import type { SiteSettings } from '@/lib/portfolio-types';
@@ -67,7 +68,9 @@ export default function RootLayout({
           <Sidebar showApps={settings.showApps} />
           <SmoothScroller>
             <main className="relative z-[1] grow w-full flex flex-col pt-14 lg:pt-0 lg:pl-(--sidebar-w) lg:transition-[padding] lg:duration-300">
-              {children}
+              {/* Page content grows to fill short pages, so the footer always sits at the bottom. */}
+              <div className="flex grow flex-col">{children}</div>
+              <Footer />
             </main>
           </SmoothScroller>
         </ErrorBoundary>

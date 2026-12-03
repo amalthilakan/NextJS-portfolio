@@ -7,7 +7,6 @@ import { useLenis } from 'lenis/react';
 import { useEffect, useState } from 'react';
 import { EncryptedText } from '@/components/ui/encrypted-text';
 import ResumeButton from '@/components/ResumeButton';
-import Footer from '@/components/Footer';
 import AboutSection from '@/components/sections/AboutSection';
 import ExperienceSection from '@/components/sections/ExperienceSection';
 import ProjectsSection from '@/components/sections/ProjectsSection';
@@ -152,7 +151,6 @@ export default function Home() {
             <ProjectsSection />
             <ExperienceSection />
             <ContactSection />
-            <Footer />
         </div>
     );
 }

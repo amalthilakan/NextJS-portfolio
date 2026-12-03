@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import SectionHeader from '@/components/SectionHeader';
 import CompanyLogo from '@/components/CompanyLogo';
-import Footer from '@/components/Footer';
 import { apps, appsEnabled } from '@/components/apps/app-data';
 
 export const metadata: Metadata = {
@@ -49,7 +48,6 @@ export default function AppsPage() {
                     )}
                 </div>
             </section>
-            <Footer />
         </div>
     );
 }
