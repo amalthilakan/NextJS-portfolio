@@ -37,6 +37,11 @@
 }
 
 @theme inline {
+  /* Site brand colour, set from Admin → Settings (see app/layout.tsx). Use as bg-brand, text-brand/50 … */
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-deep: var(--brand-deep);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -152,13 +157,13 @@
 
 /* Visible focus states for keyboard navigation */
 :focus-visible {
-  outline: 2px solid #7C4DFF;
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid #7C4DFF;
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -224,4 +229,12 @@ html:not([data-sidebar='collapsed']) .sidebar-rail {
   .sidebar-rail {
     animation: none;
   }
+}
+
+/* Brand colour. --brand is overridden on <html> from data/settings.json; the shades follow it. */
+:root {
+  --brand: #7C4DFF;
+  --brand-hover: color-mix(in oklab, var(--brand) 86%, black);
+  --brand-soft: color-mix(in oklab, var(--brand) 55%, white);
+  --brand-deep: color-mix(in oklab, var(--brand) 62%, black);
 }

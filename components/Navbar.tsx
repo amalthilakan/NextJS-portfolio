@@ -67,7 +67,7 @@ export default function Navbar({ className }: { className?: string }) {
                 className="fixed top-6 left-6 z-50 hidden md:flex items-center ml-6 mt-6"
             >
                 <span className="text-2xl font-bold text-gray-900 dark:text-white">
-                    AT<span className="text-[#7C4DFF]">.</span>
+                    AT<span className="text-brand">.</span>
                 </span>
             </Link>
 
@@ -90,14 +90,14 @@ export default function Navbar({ className }: { className?: string }) {
                                     className={cn(
                                         "relative px-4 py-2 rounded-full cursor-pointer transition-colors text-sm font-medium z-10",
                                         isActive 
-                                            ? "text-[#7C4DFF] dark:text-[#a88bff]" 
+                                            ? "text-brand dark:text-brand-soft" 
                                             : "text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
                                     )}
                                 >
                                     {isActive && (
                                         <motion.div
                                             layoutId="active-nav-bg"
-                                            className="absolute -inset-x-2 -inset-y-1 bg-[#7C4DFF]/15 dark:bg-[#7C4DFF]/25 backdrop-blur-lg rounded-full -z-10 border border-[#7C4DFF]/30 shadow-[0_0_15px_rgba(124,77,255,0.2)]"
+                                            className="absolute -inset-x-2 -inset-y-1 bg-brand/15 dark:bg-brand/25 backdrop-blur-lg rounded-full -z-10 border border-brand/30 shadow-[0_0_15px_rgba(124,77,255,0.2)]"
                                             transition={{
                                                 type: "spring",
                                                 stiffness: 200,
@@ -132,7 +132,7 @@ export default function Navbar({ className }: { className?: string }) {
                         className="flex items-center"
                     >
                         <span className="text-xl font-bold text-gray-900 dark:text-white">
-                            AT<span className="text-[#7C4DFF]">.</span>
+                            AT<span className="text-brand">.</span>
                         </span>
                     </Link>
 
@@ -181,14 +181,14 @@ export default function Navbar({ className }: { className?: string }) {
                                                 className={cn(
                                                     "block py-3 px-4 rounded-xl transition-colors relative z-10 text-base font-medium",
                                                     isActive
-                                                        ? "text-[#7C4DFF] dark:text-[#a88bff]"
+                                                        ? "text-brand dark:text-brand-soft"
                                                         : "text-gray-900 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
                                                 )}
                                             >
                                                 {isActive && (
                                                     <motion.div
                                                         layoutId="active-nav-bg-mobile"
-                                                        className="absolute -inset-x-1 -inset-y-0.5 bg-[#7C4DFF]/15 dark:bg-[#7C4DFF]/25 rounded-xl -z-10 border border-[#7C4DFF]/30"
+                                                        className="absolute -inset-x-1 -inset-y-0.5 bg-brand/15 dark:bg-brand/25 rounded-xl -z-10 border border-brand/30"
                                                         transition={{
                                                             type: "spring",
                                                             stiffness: 200,

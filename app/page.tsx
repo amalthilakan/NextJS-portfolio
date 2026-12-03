@@ -7,7 +7,6 @@ import { useLenis } from 'lenis/react';
 import { useEffect, useState } from 'react';
 import { EncryptedText } from '@/components/ui/encrypted-text';
 import ResumeButton from '@/components/ResumeButton';
-import Footer from '@/components/Footer';
 import AboutSection from '@/components/sections/AboutSection';
 import ExperienceSection from '@/components/sections/ExperienceSection';
 import ProjectsSection from '@/components/sections/ProjectsSection';
@@ -19,10 +18,11 @@ import experiencesData from '@/data/experiences.json';
 // three.js is heavy: load the 3D lanyard on the client only, after the hero text.
 const Lanyard = dynamic(() => import('@/components/Lanyard'), {
     ssr: false,
-    loading: () => <div className="h-full w-full animate-pulse rounded-3xl bg-[#7C4DFF]/5" />,
+    loading: () => <div className="h-full w-full animate-pulse rounded-3xl bg-brand/5" />,
 });
 import projectsData from '@/data/projects.json';
 import skillsData from '@/data/skills.json';
+import settingsData from '@/data/settings.json';
 
 const experiences = experiencesData as Experience[];
 const current = experiences.find((e) => /present/i.test(e.duration));
@@ -58,7 +58,7 @@ function Hero() {
 
     return (
         <section id="home" className="relative flex min-h-screen flex-col justify-center overflow-hidden lg:flex-row lg:items-center">
-            <div className="pointer-events-none absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-[#7C4DFF]/20 blur-[120px]" />
+            <div className="pointer-events-none absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-brand/20 blur-[120px]" />
 
             <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 px-6 py-24 md:px-12 lg:grid-cols-[1.3fr_1fr]">
                 <div>
@@ -75,7 +75,7 @@ function Hero() {
                         </motion.p>
                     )}
 
-                    <motion.p {...rise(0.05)} className="mb-3 font-mono text-sm uppercase tracking-[0.3em] text-[#7C4DFF]">
+                    <motion.p {...rise(0.05)} className="mb-3 font-mono text-sm uppercase tracking-[0.3em] text-brand">
                         Hello, I&apos;m
                     </motion.p>
                     <EncryptedText
@@ -93,7 +93,7 @@ function Hero() {
                         <button
                             type="button"
                             onClick={() => lenis?.scrollTo('#contact', { duration: 1.6 })}
-                            className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#7C4DFF] px-8 py-3 font-semibold text-white shadow-lg shadow-[#7C4DFF]/30 transition-colors hover:bg-[#6c42e0]"
+                            className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand px-8 py-3 font-semibold text-white shadow-lg shadow-brand/30 transition-colors hover:bg-brand-hover"
                         >
                             Hire me <HiArrowRight className="transition-transform group-hover:translate-x-1" />
                         </button>
@@ -106,7 +106,7 @@ function Hero() {
                                 <dt className="font-mono text-[11px] uppercase tracking-widest text-gray-500">{s.label}</dt>
                                 <dd className="mt-1 text-3xl font-bold text-gray-900 dark:text-white">
                                     {s.value}
-                                    <span className="text-[#7C4DFF]">+</span>
+                                    <span className="text-brand">+</span>
                                 </dd>
                             </div>
                         ))}
@@ -131,7 +131,7 @@ function Hero() {
                     imageFit="cover"
                     orientation="portrait"
                     finish="glossy"
-                    strapColor="#7C4DFF"
+                    strapColor={settingsData.brandColor || '#7C4DFF'}
                     metal="silver"
                     size={0.6}
                     strapLength={0.5}
@@ -152,7 +152,6 @@ export default function Home() {
             <ProjectsSection />
             <ExperienceSection />
             <ContactSection />
-            <Footer />
         </div>
     );
 }

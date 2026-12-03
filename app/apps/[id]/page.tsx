@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { HiArrowLeft, HiDownload, HiOutlineExternalLink, HiCode } from 'react-icons/hi';
 import CompanyLogo from '@/components/CompanyLogo';
-import Footer from '@/components/Footer';
 import LevelMeter from '@/components/apps/LevelMeter';
 import { apps, appsEnabled, findApp, isLocalFile, PLATFORM_ICONS } from '@/components/apps/app-data';
 import { appDisplayFont, appMonoFont } from '@/lib/fonts';
@@ -90,7 +89,7 @@ export default async function AppDetailPage({ params }: Props) {
     const linksOnly = downloads.length > 0 && downloads.every((d) => !isLocalFile(d.url));
 
     // Per-app accent, used through var(--app-accent) by every accent class on this page.
-    const theme = { '--app-accent': app.accent || '#7C4DFF', '--app-accent-ink': app.accentInk || '#ffffff' } as CSSProperties;
+    const theme = { '--app-accent': app.accent || 'var(--brand)', '--app-accent-ink': app.accentInk || '#ffffff' } as CSSProperties;
 
     return (
         <div className="relative w-full" style={theme}>
@@ -288,7 +287,6 @@ export default async function AppDetailPage({ params }: Props) {
                     )}
                 </div>
             </div>
-            <Footer />
         </div>
     );
 }

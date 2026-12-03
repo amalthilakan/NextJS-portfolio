@@ -2,12 +2,16 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import Sidebar from '@/components/Sidebar';
+import Footer from '@/components/Footer';
 import SiteCursor from '@/components/SiteCursor';
 import GridBackground from '@/components/GridBackground';
-import type { SiteSettings } from '@/lib/portfolio-types';
+import type { CSSProperties } from 'react';
+import { DEFAULT_BRAND_COLOR, type SiteSettings } from '@/lib/portfolio-types';
 import settingsData from '@/data/settings.json';
 
 const settings = settingsData as SiteSettings;
+// Brand colour from Admin → Settings. --brand drives every bg-brand / text-brand class.
+const brandColor = /^#[0-9a-f]{6}$/i.test(settings.brandColor ?? '') ? settings.brandColor : DEFAULT_BRAND_COLOR;
 import SmoothScroller from "@/components/SmoothScroller";
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Toaster } from 'react-hot-toast';
@@ -31,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning style={{ '--brand': brandColor } as CSSProperties}>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -58,12 +62,14 @@ export default function RootLayout({
             style: { background: '#1a1a1a', color: '#fff' },
             error: { duration: 4000 },
           }} />
-          <GridBackground />
-          <SiteCursor type={settings.cursor} />
+          <GridBackground color={brandColor} />
+          <SiteCursor type={settings.cursor} color={brandColor} />
           <Sidebar showApps={settings.showApps} />
           <SmoothScroller>
             <main className="relative z-[1] grow w-full flex flex-col pt-14 lg:pt-0 lg:pl-(--sidebar-w) lg:transition-[padding] lg:duration-300">
-              {children}
+              {/* Page content grows to fill short pages, so the footer always sits at the bottom. */}
+              <div className="flex grow flex-col">{children}</div>
+              <Footer />
             </main>
           </SmoothScroller>
         </ErrorBoundary>

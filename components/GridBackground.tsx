@@ -22,13 +22,13 @@ function useIsDark() {
  * ignores pointer events itself; CursorGrid listens on window, so it still reacts
  * while the cursor is over text, cards or the sidebar.
  */
-export default function GridBackground() {
+export default function GridBackground({ color = '#7C4DFF' }: { color?: string }) {
     const dark = useIsDark();
     return (
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
             <CursorGrid
                 lightMode={!dark}
-                color="#7C4DFF"
+                color={color}
                 highlight="area"
                 gridStyle="lines"
                 // Fluidity: smaller cells + wider, softer reach + a longer, gentler fade-out trail.

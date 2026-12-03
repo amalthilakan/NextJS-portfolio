@@ -1,6 +1,10 @@
 'use server';
 
 import nodemailer from 'nodemailer';
+import settingsData from '@/data/settings.json';
+
+/** Site brand colour (Admin → Settings), inlined because email clients ignore CSS variables. */
+const brandColor = /^#[0-9a-f]{6}$/i.test(settingsData.brandColor ?? '') ? settingsData.brandColor : '#7C4DFF';
 import { headers } from 'next/headers';
 
 // Simple in-memory rate limiter (for production, use Redis)
@@ -69,7 +73,7 @@ export async function sendEmail(formData: FormData) {
             text: `Name: ${capitalizedName}\nEmail: ${email}\n\nMessage:\n${message}`,
             html: `
                 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 10px; background-color: #ffffff;">
-                    <h2 style="color: #7C4DFF; text-align: center; margin-bottom: 30px;">New Contact Request</h2>
+                    <h2 style="color: ${brandColor}; text-align: center; margin-bottom: 30px;">New Contact Request</h2>
                     
                     <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
                         <p style="margin: 10px 0; font-size: 16px;">
@@ -78,7 +82,7 @@ export async function sendEmail(formData: FormData) {
                         </p>
                         <p style="margin: 10px 0; font-size: 16px;">
                             <strong style="color: #333;">Email:</strong> 
-                            <a href="mailto:${email}" style="color: #7C4DFF; text-decoration: none;">${email}</a>
+                            <a href="mailto:${email}" style="color: ${brandColor}; text-decoration: none;">${email}</a>
                         </p>
                     </div>
 

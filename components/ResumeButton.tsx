@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 const RESUME_URL = '/AmalThilakanResume.pdf';
 const RESUME_NAME = 'AmalThilakanResume.pdf';
 
-const PURPLE = '#7C4DFF';
+const PURPLE = 'var(--brand)'; // site brand colour (Admin → Settings)
 const SIZE = 48; // the circle the pill folds into (matches the 48px "Hire me" button)
 const WIDE = 212; // the idle pill
 const RING_R = 21;
@@ -148,7 +148,7 @@ export default function ResumeButton() {
                 className={cn(
                     'group relative isolate flex h-12 items-center justify-center overflow-hidden rounded-full border font-semibold',
                     'border-gray-300 bg-white/90 text-gray-900 backdrop-blur-sm dark:border-white/15 dark:bg-[#111114]/90 dark:text-white',
-                    phase === 'idle' && 'transition-colors hover:border-[#7C4DFF]',
+                    phase === 'idle' && 'transition-colors hover:border-brand',
                     phase === 'error' && 'border-red-500 dark:border-red-500'
                 )}
             >
@@ -156,7 +156,7 @@ export default function ResumeButton() {
                 {phase === 'idle' && !reduce && (
                     <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -translate-x-full skew-x-[-20deg] bg-linear-to-r from-transparent via-[#7C4DFF]/15 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[400%]"
+                        className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -translate-x-full skew-x-[-20deg] bg-linear-to-r from-transparent via-brand/15 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[400%]"
                     />
                 )}
 
@@ -173,8 +173,8 @@ export default function ResumeButton() {
                             transition={{ duration: 0.2, delay: reduce ? 0 : 0.25 }}
                             aria-hidden="true"
                         >
-                            <circle cx="24" cy="24" r={RING_R} fill="none" stroke={PURPLE} strokeOpacity={0.18} strokeWidth={3} />
-                            <motion.circle cx="24" cy="24" r={RING_R} fill="none" stroke={PURPLE} strokeWidth={3} strokeLinecap="round" style={{ pathLength: ring }} />
+                            <circle cx="24" cy="24" r={RING_R} fill="none" style={{ stroke: PURPLE }} strokeOpacity={0.18} strokeWidth={3} />
+                            <motion.circle cx="24" cy="24" r={RING_R} fill="none" strokeWidth={3} strokeLinecap="round" style={{ pathLength: ring, stroke: PURPLE }} />
                         </motion.svg>
                     )}
                 </AnimatePresence>
@@ -205,7 +205,7 @@ export default function ResumeButton() {
                     {(phase === 'downloading' || phase === 'error') && (
                         <motion.span
                             key="arrow"
-                            className={cn('relative', phase === 'error' ? 'text-red-500' : 'text-[#7C4DFF]')}
+                            className={cn('relative', phase === 'error' ? 'text-red-500' : 'text-brand')}
                             initial={{ opacity: 0, scale: 0.6 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.12 } }}
@@ -265,7 +265,7 @@ export default function ResumeButton() {
                                         height: size,
                                         left: -size / 2,
                                         top: -size / 2,
-                                        backgroundColor: i % 3 === 0 ? '#b49cff' : PURPLE,
+                                        backgroundColor: i % 3 === 0 ? 'var(--brand-soft)' : PURPLE,
                                     }}
                                     initial={{ x: 0, y: 0, scale: 0, opacity: 1 }}
                                     animate={{ x: Math.cos(angle) * dist, y: Math.sin(angle) * dist, scale: [0, 1.2, 0], opacity: [1, 1, 0] }}
@@ -292,10 +292,10 @@ export default function ResumeButton() {
                     >
                         {phase === 'downloading' && (
                             <span className="text-gray-600 dark:text-gray-300">
-                                Downloading <span className="inline-block w-[4ch] tabular-nums text-[#7C4DFF]">{percent}%</span>
+                                Downloading <span className="inline-block w-[4ch] tabular-nums text-brand">{percent}%</span>
                             </span>
                         )}
-                        {done && <span className="text-[#7C4DFF]">Saved!</span>}
+                        {done && <span className="text-brand">Saved!</span>}
                         {phase === 'error' && <span className="text-red-500">Try again</span>}
                     </motion.span>
                 )}

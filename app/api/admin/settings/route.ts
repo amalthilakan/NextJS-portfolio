@@ -24,7 +24,11 @@ export async function PUT(req: Request) {
         return NextResponse.json({ error: 'showApps must be true or false' }, { status: 400 });
     }
 
-    const settings: SiteSettings = { cursor: body.cursor!, showApps: body.showApps };
+    if (typeof body.brandColor !== 'string' || !/^#[0-9a-f]{6}$/i.test(body.brandColor)) {
+        return NextResponse.json({ error: 'brandColor must be a colour like #7C4DFF' }, { status: 400 });
+    }
+
+    const settings: SiteSettings = { cursor: body.cursor!, showApps: body.showApps, brandColor: body.brandColor.toUpperCase() };
     await fs.writeFile(FILE, JSON.stringify(settings, null, 2) + '\n', 'utf-8');
     return NextResponse.json({ ok: true });
 }

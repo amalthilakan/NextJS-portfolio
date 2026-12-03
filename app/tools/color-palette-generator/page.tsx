@@ -78,13 +78,13 @@ export default function ColorPaletteGenerator() {
                     className="text-center mb-12"
                 >
                     <h1 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
-                        AI Color Palette <span className="text-[#7C4DFF]">Generator</span>
+                        AI Color Palette <span className="text-brand">Generator</span>
                     </h1>
                     <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
                         Generate beautiful color palettes using AI. Just type a keyword like "ocean", "sunset", or "cyberpunk".
                     </p>
                     <p className="text-sm text-gray-500 dark:text-gray-500 mt-4">
-                        Powered by <a href="https://colormagic.app" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#7C4DFF]">ColorMagic API</a>
+                        Powered by <a href="https://colormagic.app" target="_blank" rel="noopener noreferrer" className="underline hover:text-brand">ColorMagic API</a>
                     </p>
                 </motion.div>
 
@@ -100,12 +100,12 @@ export default function ColorPaletteGenerator() {
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder="Enter a keyword (e.g., 'Forest', 'Vintage', 'Neon')..."
-                            className="w-full px-6 py-4 text-lg rounded-full border-2 border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:border-[#7C4DFF] focus:ring-2 focus:ring-[#7C4DFF]/20 outline-none transition-all shadow-lg"
+                            className="w-full px-6 py-4 text-lg rounded-full border-2 border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition-all shadow-lg"
                         />
                         <button
                             type="submit"
                             disabled={loading}
-                            className="absolute right-2 top-2 bottom-2 px-6 bg-[#7C4DFF] hover:bg-[#6c3fff] text-white rounded-full font-medium transition-colors flex items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                            className="absolute right-2 top-2 bottom-2 px-6 bg-brand hover:bg-brand-hover text-white rounded-full font-medium transition-colors flex items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                         >
                             {loading ? (
                                 <FiRefreshCw className="animate-spin text-xl" />
