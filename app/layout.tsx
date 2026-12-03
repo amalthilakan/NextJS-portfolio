@@ -35,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning style={{ '--brand': brandColor } as CSSProperties}>
+    <html lang="en" className="dark" suppressHydrationWarning style={{ '--brand': brandColor } as CSSProperties}>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -47,9 +47,13 @@ export default function RootLayout({
                   }
                 } catch (e) {}
                 try {
-                  // The site is always dark. Clear any old "light" choice saved by the former theme toggle.
-                  document.documentElement.classList.add('dark');
-                  localStorage.removeItem('theme');
+                  // Dark by default for everyone; only an explicit "light" choice from the theme toggle overrides it.
+                  var localTheme = localStorage.getItem('theme');
+                  if (localTheme !== 'light') {
+                    document.documentElement.classList.add('dark');
+                  } else {
+                    document.documentElement.classList.remove('dark');
+                  }
                 } catch (e) {}
               })();
             `,
