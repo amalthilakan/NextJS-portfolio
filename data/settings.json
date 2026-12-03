@@ -1,4 +1,5 @@
 {
   "cursor": "none",
-  "showApps": true
+  "showApps": true,
+  "brandColor": "#7C4DFF"
 }

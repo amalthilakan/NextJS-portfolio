@@ -28,7 +28,7 @@ export default function AboutSection() {
     return (
         <section id="about" className="border-t border-gray-200 py-28 dark:border-white/10">
             <div className="mx-auto max-w-6xl px-6 md:px-12">
-                <SectionHeader index="01" label="about" title={<>A developer who likes <span className="text-[#7C4DFF]">both ends</span> of the stack.</>} />
+                <SectionHeader index="01" label="about" title={<>A developer who likes <span className="text-brand">both ends</span> of the stack.</>} />
 
                 <div className="grid gap-16 lg:grid-cols-[1.2fr_1fr]">
                     <motion.div
@@ -60,7 +60,7 @@ export default function AboutSection() {
 
                     <div>
                         <h3 className="mb-6 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-gray-500">
-                            <HiOutlineAcademicCap className="text-base text-[#7C4DFF]" /> Education
+                            <HiOutlineAcademicCap className="text-base text-brand" /> Education
                         </h3>
                         <ol className="relative space-y-8 border-l border-gray-200 pl-8 dark:border-white/10">
                             {education.map((edu, i) => (
@@ -72,8 +72,8 @@ export default function AboutSection() {
                                     viewport={{ once: true, margin: '-40px' }}
                                     transition={{ duration: 0.45, delay: i * 0.1 }}
                                 >
-                                    <span className="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-[#7C4DFF] bg-[#fafafa] dark:bg-[#09090b]" />
-                                    <p className="font-mono text-xs text-[#7C4DFF]">{edu.year}</p>
+                                    <span className="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-brand bg-[#fafafa] dark:bg-[#09090b]" />
+                                    <p className="font-mono text-xs text-brand">{edu.year}</p>
                                     <p className="mt-1 text-lg font-semibold text-gray-900 dark:text-white">{edu.degree}</p>
                                     <p className="text-sm text-gray-500 dark:text-gray-400">{edu.institution}</p>
                                 </motion.li>

@@ -37,14 +37,14 @@ export default function MenuAnimation({ menuItems, activeId, onSelect, className
                 aria-hidden="true"
                 strokeWidth={2}
                 className={cn(
-                  "size-5 shrink-0 -translate-x-full text-[#7C4DFF] opacity-0 transition-all duration-300 ease-out group-hover/menu:translate-x-0 group-hover/menu:opacity-100 group-focus-visible/menu:translate-x-0 group-focus-visible/menu:opacity-100",
+                  "size-5 shrink-0 -translate-x-full text-brand opacity-0 transition-all duration-300 ease-out group-hover/menu:translate-x-0 group-hover/menu:opacity-100 group-focus-visible/menu:translate-x-0 group-focus-visible/menu:opacity-100",
                   active && "translate-x-0 opacity-100"
                 )}
               />
               <span
                 className={cn(
-                  "z-10 -translate-x-7 text-xl leading-snug text-gray-900 transition-[transform,color] duration-300 ease-out group-hover/menu:translate-x-0 group-hover/menu:text-[#7C4DFF] group-focus-visible/menu:translate-x-0 dark:text-white",
-                  active && "translate-x-0 text-[#7C4DFF] dark:text-[#7C4DFF]",
+                  "z-10 -translate-x-7 text-xl leading-snug text-gray-900 transition-[transform,color] duration-300 ease-out group-hover/menu:translate-x-0 group-hover/menu:text-brand group-focus-visible/menu:translate-x-0 dark:text-white",
+                  active && "translate-x-0 text-brand dark:text-brand",
                   labelClassName
                 )}
               >

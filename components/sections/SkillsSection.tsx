@@ -23,7 +23,7 @@ export default function SkillsSection() {
                     {groups.map((group, gi) => (
                         <motion.div
                             key={group.id}
-                            className="group/card relative overflow-hidden rounded-3xl border border-gray-200 bg-white/90 backdrop-blur-sm p-7 transition-colors hover:border-[#7C4DFF]/40 dark:border-white/10 dark:bg-[#111114]/90"
+                            className="group/card relative overflow-hidden rounded-3xl border border-gray-200 bg-white/90 backdrop-blur-sm p-7 transition-colors hover:border-brand/40 dark:border-white/10 dark:bg-[#111114]/90"
                             initial={{ opacity: 0 }}
                             whileInView={{ opacity: 1 }}
                             viewport={{ once: true, margin: '-40px' }}
@@ -39,15 +39,15 @@ export default function SkillsSection() {
                                     return (
                                         <li
                                             key={skill.name}
-                                            className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 transition-all hover:-translate-y-0.5 hover:border-[#7C4DFF]/60 hover:text-[#7C4DFF] dark:border-white/10 dark:bg-white/[0.04] dark:text-gray-300"
+                                            className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 transition-all hover:-translate-y-0.5 hover:border-brand/60 hover:text-brand dark:border-white/10 dark:bg-white/[0.04] dark:text-gray-300"
                                         >
-                                            <span className="text-base text-[#7C4DFF]">{Icon ? <Icon /> : '</>'}</span>
+                                            <span className="text-base text-brand">{Icon ? <Icon /> : '</>'}</span>
                                             {skill.name}
                                         </li>
                                     );
                                 })}
                             </ul>
-                            <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px scale-x-0 bg-[#7C4DFF] transition-transform duration-500 group-hover/card:scale-x-100" />
+                            <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px scale-x-0 bg-brand transition-transform duration-500 group-hover/card:scale-x-100" />
                         </motion.div>
                     ))}
                 </div>

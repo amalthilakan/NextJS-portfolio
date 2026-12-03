@@ -7,6 +7,7 @@ import CompanyLogo from '@/components/CompanyLogo';
 import { cn } from '@/lib/utils';
 import { SKILL_ICONS, SKILL_ICON_KEYS } from '@/lib/skill-icons';
 import type { AppDownload, AppEntry, AppText, CollectionName, CursorType, Experience, Project, SiteSettings, SkillGroup } from '@/lib/portfolio-types';
+import { DEFAULT_BRAND_COLOR } from '@/lib/portfolio-types';
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -87,7 +88,7 @@ async function uploadImage(file: File, folder: UploadFolder, name: string) {
 /* --------------------------------------------------------------- primitives */
 
 const inputCls =
-    'w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none transition focus:border-[#7C4DFF] focus:ring-2 focus:ring-[#7C4DFF]/20 dark:border-white/10 dark:bg-white/5';
+    'w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20 dark:border-white/10 dark:bg-white/5';
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
     return (
@@ -113,8 +114,8 @@ function Button({ children, variant = 'ghost', className, ...rest }: React.Butto
             type="button"
             className={cn(
                 'inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40',
-                variant === 'primary' && 'bg-[#7C4DFF] text-white hover:bg-[#6c42e0]',
-                variant === 'ghost' && 'border border-gray-300 hover:border-[#7C4DFF] hover:text-[#7C4DFF] dark:border-white/10',
+                variant === 'primary' && 'bg-brand text-white hover:bg-brand-hover',
+                variant === 'ghost' && 'border border-gray-300 hover:border-brand hover:text-brand dark:border-white/10',
                 variant === 'danger' && 'border border-red-500/30 text-red-500 hover:bg-red-500/10',
                 className
             )}
@@ -139,7 +140,7 @@ function ImageField({ label, value, onChange, folder, name, preview }: {
             <div className="flex items-center gap-3">
                 {preview}
                 <input className={inputCls} value={value} onChange={(e) => onChange(e.target.value)} placeholder={`/${folder}/example.png`} />
-                <span className={cn('relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-2 text-sm hover:border-[#7C4DFF] hover:text-[#7C4DFF] dark:border-white/10', busy && 'opacity-50')}>
+                <span className={cn('relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-2 text-sm hover:border-brand hover:text-brand dark:border-white/10', busy && 'opacity-50')}>
                     <HiUpload /> {busy ? 'Uploading…' : 'Upload'}
                     <input
                         type="file"
@@ -201,15 +202,15 @@ function ListDetail<T extends { id: string }>({ items, selectedId, onSelect, ren
                             className={cn(
                                 'flex min-w-0 flex-1 items-center gap-3 rounded-xl border px-3 py-2 text-left text-sm transition',
                                 item.id === selectedId
-                                    ? 'border-[#7C4DFF] bg-[#7C4DFF]/10'
-                                    : 'border-gray-200 hover:border-[#7C4DFF]/50 dark:border-white/10'
+                                    ? 'border-brand bg-brand/10'
+                                    : 'border-gray-200 hover:border-brand/50 dark:border-white/10'
                             )}
                         >
                             {renderRow(item)}
                         </button>
                         <div className="flex flex-col">
-                            <button type="button" aria-label="Move up" className="p-1 text-gray-400 hover:text-[#7C4DFF] disabled:opacity-20" disabled={i === 0} onClick={() => onMove(i, i - 1)}><HiArrowUp /></button>
-                            <button type="button" aria-label="Move down" className="p-1 text-gray-400 hover:text-[#7C4DFF] disabled:opacity-20" disabled={i === items.length - 1} onClick={() => onMove(i, i + 1)}><HiArrowDown /></button>
+                            <button type="button" aria-label="Move up" className="p-1 text-gray-400 hover:text-brand disabled:opacity-20" disabled={i === 0} onClick={() => onMove(i, i - 1)}><HiArrowUp /></button>
+                            <button type="button" aria-label="Move down" className="p-1 text-gray-400 hover:text-brand disabled:opacity-20" disabled={i === items.length - 1} onClick={() => onMove(i, i + 1)}><HiArrowDown /></button>
                         </div>
                     </li>
                 ))}
@@ -396,7 +397,7 @@ function UploadButton({ label, accept, folder, name, onUploaded }: {
 }) {
     const [busy, setBusy] = useState(false);
     return (
-        <span className={cn('relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-1.5 text-sm hover:border-[#7C4DFF] hover:text-[#7C4DFF] dark:border-white/10', busy && 'opacity-50')}>
+        <span className={cn('relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-1.5 text-sm hover:border-brand hover:text-brand dark:border-white/10', busy && 'opacity-50')}>
             <HiUpload /> {busy ? 'Uploading…' : label}
             <input
                 type="file"
@@ -442,7 +443,7 @@ function DownloadRow({ value, appName, onChange, onRemove }: {
                     onChange={(e) => set({ url: e.target.value })}
                 />
                 <UploadButton label="Upload file" accept={APP_FILE_ACCEPT} folder="app-files" name={appName} onUploaded={(url) => set({ url, label: value.label || 'Download' })} />
-                <button type="button" className="px-2 py-1.5 text-xs text-gray-500 hover:text-[#7C4DFF]" onClick={() => setOpen((o) => !o)}>
+                <button type="button" className="px-2 py-1.5 text-xs text-gray-500 hover:text-brand" onClick={() => setOpen((o) => !o)}>
                     {open ? 'Hide card' : 'Card details'}
                 </button>
                 <button type="button" aria-label="Remove download" className="p-1.5 text-gray-400 hover:text-red-500" onClick={onRemove}>
@@ -491,8 +492,8 @@ function TextListField({ label, hint, items, onChange, titlePlaceholder, textPla
                         <textarea className={cn(inputCls, 'py-1.5')} rows={2} value={item.text} placeholder={textPlaceholder} onChange={(e) => onChange(items.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)))} />
                     </div>
                     <div className="flex flex-col">
-                        <button type="button" aria-label="Move up" className="p-1 text-gray-400 hover:text-[#7C4DFF] disabled:opacity-20" disabled={i === 0} onClick={() => onChange(move(items, i, i - 1))}><HiArrowUp /></button>
-                        <button type="button" aria-label="Move down" className="p-1 text-gray-400 hover:text-[#7C4DFF] disabled:opacity-20" disabled={i === items.length - 1} onClick={() => onChange(move(items, i, i + 1))}><HiArrowDown /></button>
+                        <button type="button" aria-label="Move up" className="p-1 text-gray-400 hover:text-brand disabled:opacity-20" disabled={i === 0} onClick={() => onChange(move(items, i, i - 1))}><HiArrowUp /></button>
+                        <button type="button" aria-label="Move down" className="p-1 text-gray-400 hover:text-brand disabled:opacity-20" disabled={i === items.length - 1} onClick={() => onChange(move(items, i, i + 1))}><HiArrowDown /></button>
                         <button type="button" aria-label="Remove" className="p-1 text-gray-400 hover:text-red-500" onClick={() => onChange(items.filter((_, j) => j !== i))}><HiTrash /></button>
                     </div>
                 </div>
@@ -504,7 +505,7 @@ function TextListField({ label, hint, items, onChange, titlePlaceholder, textPla
 }
 
 function SubHeading({ children }: { children: React.ReactNode }) {
-    return <h3 className="border-t border-gray-200 pt-6 font-mono text-xs uppercase tracking-[0.25em] text-[#7C4DFF] dark:border-white/10">{children}</h3>;
+    return <h3 className="border-t border-gray-200 pt-6 font-mono text-xs uppercase tracking-[0.25em] text-brand dark:border-white/10">{children}</h3>;
 }
 
 function AppsEditor() {
@@ -535,7 +536,7 @@ function AppsEditor() {
                 Whether the Apps page and its sidebar link appear on the site is set in the <strong>Settings</strong> tab.
                 {selected && (
                     <>
-                        {' '}This app&apos;s page: <code className="text-[#7C4DFF]">/apps/{selected.id}</code>
+                        {' '}This app&apos;s page: <code className="text-brand">/apps/{selected.id}</code>
                     </>
                 )}
             </p>
@@ -620,7 +621,7 @@ function AppsEditor() {
                             <Text value={selected.headline ?? ''} onChange={(headline) => update({ headline: headline || undefined })} placeholder="Your phone is now your *PC microphone*." />
                         </Field>
                         <label className="flex items-center gap-2 text-sm">
-                            <input type="checkbox" className="accent-[#7C4DFF]" checked={!!selected.heroMeter} onChange={(e) => update({ heroMeter: e.target.checked || undefined })} />
+                            <input type="checkbox" className="accent-brand" checked={!!selected.heroMeter} onChange={(e) => update({ heroMeter: e.target.checked || undefined })} />
                             Show the animated level meter in the hero card
                         </label>
                         <div className="space-y-2">
@@ -743,7 +744,7 @@ function SkillsEditor() {
                                     updateGroup(group.id, { skills: group.skills.map((s, i) => (i === si ? { ...s, ...patch } : s)) });
                                 return (
                                     <div key={si} className="flex items-center gap-2 rounded-xl border border-gray-200 p-2 dark:border-white/10">
-                                        <span className="flex h-9 w-9 shrink-0 items-center justify-center text-xl text-[#7C4DFF]">
+                                        <span className="flex h-9 w-9 shrink-0 items-center justify-center text-xl text-brand">
                                             {Icon ? <Icon /> : <span className="text-xs">{'</>'}</span>}
                                         </span>
                                         <input className={cn(inputCls, 'py-1.5')} value={skill.name} placeholder="Name" onChange={(e) => setSkill({ name: e.target.value })} />
@@ -765,7 +766,7 @@ function SkillsEditor() {
                             <button
                                 type="button"
                                 onClick={() => updateGroup(group.id, { skills: [...group.skills, { name: '', icon: '' }] })}
-                                className="flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-gray-300 p-2 text-sm text-gray-500 hover:border-[#7C4DFF] hover:text-[#7C4DFF] dark:border-white/10"
+                                className="flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-gray-300 p-2 text-sm text-gray-500 hover:border-brand hover:text-brand dark:border-white/10"
                             >
                                 <HiPlus /> Add skill
                             </button>
@@ -796,8 +797,8 @@ const CURSOR_OPTIONS: { id: CursorType; name: string; description: string; previ
         description: 'A purple dot that follows the pointer and grows into a ring over links and buttons.',
         preview: (
             <span className="flex items-center gap-4">
-                <span className="h-4 w-4 rounded-full bg-[#7C4DFF]" />
-                <span className="h-10 w-10 rounded-full border border-[#7C4DFF] bg-[#7C4DFF]/30" />
+                <span className="h-4 w-4 rounded-full bg-brand" />
+                <span className="h-10 w-10 rounded-full border border-brand bg-brand/30" />
             </span>
         ),
     },
@@ -822,13 +823,17 @@ function SettingsEditor() {
         fetch('/api/admin/settings')
             .then((r) => r.json())
             .then((s: SiteSettings) => {
-                setSettings(s);
-                setSaved(s);
+                const withDefaults = { ...s, brandColor: s.brandColor || DEFAULT_BRAND_COLOR };
+                setSettings(withDefaults);
+                setSaved(withDefaults);
             })
             .catch(() => toast.error('Failed to load settings'));
     }, []);
 
-    const dirty = !!settings && !!saved && (settings.cursor !== saved.cursor || settings.showApps !== saved.showApps);
+    const dirty =
+        !!settings &&
+        !!saved &&
+        (settings.cursor !== saved.cursor || settings.showApps !== saved.showApps || settings.brandColor !== saved.brandColor);
 
     const save = async () => {
         if (!settings) return;
@@ -876,7 +881,7 @@ function SettingsEditor() {
                             onClick={() => setSettings({ ...settings, cursor: opt.id })}
                             className={cn(
                                 'flex flex-col gap-4 rounded-2xl border p-5 text-left transition',
-                                selected ? 'border-[#7C4DFF] bg-[#7C4DFF]/10' : 'border-gray-200 hover:border-[#7C4DFF]/50 dark:border-white/10'
+                                selected ? 'border-brand bg-brand/10' : 'border-gray-200 hover:border-brand/50 dark:border-white/10'
                             )}
                         >
                             <span className="flex h-20 items-center justify-center rounded-xl bg-gray-100 text-gray-900 dark:bg-white/5 dark:text-white">
@@ -894,9 +899,12 @@ function SettingsEditor() {
                 })}
             </div>
             <p className="text-xs text-gray-400">
-                After saving, the dev server reloads with the new cursor. Use the Publish tab to put it on the live site.
+                After saving, the dev server reloads with the new cursor and colour. Use the Publish tab to put it on the live site.
                 Touch devices never show a custom cursor.
             </p>
+
+            <h2 className="pt-6 font-mono text-xs uppercase tracking-[0.25em] text-gray-500">Site colour</h2>
+            <BrandColorField value={settings.brandColor} saved={saved?.brandColor} onChange={(brandColor) => setSettings({ ...settings, brandColor })} />
 
             <h2 className="pt-6 font-mono text-xs uppercase tracking-[0.25em] text-gray-500">Apps page</h2>
             <label className="flex cursor-pointer items-center justify-between gap-6 rounded-2xl border border-gray-200 p-5 dark:border-white/10">
@@ -916,11 +924,111 @@ function SettingsEditor() {
                     role="switch"
                     aria-checked={settings.showApps}
                     onClick={() => setSettings({ ...settings, showApps: !settings.showApps })}
-                    className={cn('relative h-7 w-12 shrink-0 rounded-full transition-colors', settings.showApps ? 'bg-[#7C4DFF]' : 'bg-gray-300 dark:bg-white/15')}
+                    className={cn('relative h-7 w-12 shrink-0 rounded-full transition-colors', settings.showApps ? 'bg-brand' : 'bg-gray-300 dark:bg-white/15')}
                 >
                     <span className={cn('absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all', settings.showApps ? 'left-6' : 'left-1')} />
                 </button>
             </label>
+        </div>
+    );
+}
+
+/* ------------------------------------------------------------ site colour */
+
+const BRAND_PRESETS = [
+    { name: 'Violet', hex: '#7C4DFF' },
+    { name: 'Blue', hex: '#2563EB' },
+    { name: 'Cyan', hex: '#0891B2' },
+    { name: 'Teal', hex: '#0D9488' },
+    { name: 'Green', hex: '#16A34A' },
+    { name: 'Orange', hex: '#EA580C' },
+    { name: 'Red', hex: '#DC2626' },
+    { name: 'Pink', hex: '#DB2777' },
+];
+
+/** WCAG contrast ratio of white text on a #rrggbb colour. */
+function whiteContrast(hex: string) {
+    const [r, g, b] = [1, 3, 5].map((i) => {
+        const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    return 1.05 / (lum + 0.05);
+}
+
+function BrandColorField({ value, saved, onChange }: { value: string; saved?: string; onChange: (hex: string) => void }) {
+    const [draft, setDraft] = useState(value);
+    useEffect(() => setDraft(value), [value]);
+    const valid = /^#[0-9a-f]{6}$/i.test(draft);
+    const contrast = valid ? whiteContrast(draft) : 0;
+
+    const commit = (hex: string) => {
+        setDraft(hex);
+        if (/^#[0-9a-f]{6}$/i.test(hex)) onChange(hex.toUpperCase());
+    };
+
+    return (
+        <div className="space-y-4 rounded-2xl border border-gray-200 p-5 dark:border-white/10">
+            <p className="text-sm text-gray-500">
+                The accent used across the whole site: buttons, links, the sidebar menu, highlights, the cursor and the background grid.
+                Apps with their own accent (like PhoneMic) keep theirs.
+            </p>
+            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Preset colours">
+                {BRAND_PRESETS.map((p) => {
+                    const active = value.toUpperCase() === p.hex;
+                    return (
+                        <button
+                            key={p.hex}
+                            type="button"
+                            role="radio"
+                            aria-checked={active}
+                            title={`${p.name} ${p.hex}`}
+                            onClick={() => commit(p.hex)}
+                            className={cn(
+                                'flex items-center gap-2 rounded-full border py-1 pl-1 pr-3 text-sm transition',
+                                active ? 'border-gray-900 dark:border-white' : 'border-gray-200 hover:border-gray-400 dark:border-white/10'
+                            )}
+                        >
+                            <span className="h-6 w-6 rounded-full" style={{ backgroundColor: p.hex }} />
+                            {p.name}
+                        </button>
+                    );
+                })}
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+                <input
+                    type="color"
+                    aria-label="Custom colour"
+                    className="h-10 w-14 cursor-pointer rounded border border-gray-300 bg-transparent dark:border-white/10"
+                    value={valid ? draft : value}
+                    onChange={(e) => commit(e.target.value)}
+                />
+                <input className={cn(inputCls, 'w-32 font-mono')} value={draft} onChange={(e) => commit(e.target.value.trim())} placeholder="#7C4DFF" />
+                {saved && saved.toUpperCase() !== value.toUpperCase() && (
+                    <button type="button" className="text-xs text-gray-500 underline underline-offset-2" onClick={() => commit(saved)}>
+                        Undo (back to {saved})
+                    </button>
+                )}
+                {value.toUpperCase() !== DEFAULT_BRAND_COLOR && (
+                    <button type="button" className="text-xs text-gray-500 underline underline-offset-2" onClick={() => commit(DEFAULT_BRAND_COLOR)}>
+                        Reset to default
+                    </button>
+                )}
+            </div>
+            {!valid && <p className="text-xs text-red-500">Use a 6-digit hex colour, e.g. #7C4DFF.</p>}
+
+            {/* Live preview with the chosen colour only (the rest of the admin keeps the saved one until you save). */}
+            <div className="flex flex-wrap items-center gap-3 rounded-xl bg-gray-100 p-4 dark:bg-white/5" style={{ ['--brand' as string]: valid ? draft : value }}>
+                <span className="rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-brand/30">Hire me</span>
+                <span className="rounded-full bg-brand/10 px-3 py-1 font-mono text-xs text-brand">React Native</span>
+                <span className="text-sm font-semibold text-brand">Selected work.</span>
+                <span className="h-2 w-2 rounded-full bg-brand" />
+            </div>
+            {valid && contrast < 3 && (
+                <p className="text-xs text-amber-500">
+                    This colour is light, so white text on buttons may be hard to read (contrast {contrast.toFixed(1)}:1). A darker shade works better.
+                </p>
+            )}
         </div>
     );
 }
@@ -969,7 +1077,7 @@ function PublishPanel() {
         <div className="max-w-2xl space-y-5">
             <p className="text-sm text-gray-500">
                 Commits only <code>data/</code>, <code>public/logos/</code> and <code>public/projects/</code> on branch{' '}
-                <code className="text-[#7C4DFF]">{status?.branch ?? '…'}</code>. Other work in progress is left alone.
+                <code className="text-brand">{status?.branch ?? '…'}</code>. Other work in progress is left alone.
             </p>
             <div className="rounded-2xl border border-gray-200 p-4 font-mono text-xs dark:border-white/10">
                 {status === null ? 'Loading…' : status.changes.length === 0 ? (
@@ -980,7 +1088,7 @@ function PublishPanel() {
             </div>
             <Field label="Commit message"><Text value={message} onChange={setMessage} /></Field>
             <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" checked={push} onChange={(e) => setPush(e.target.checked)} className="accent-[#7C4DFF]" />
+                <input type="checkbox" checked={push} onChange={(e) => setPush(e.target.checked)} className="accent-brand" />
                 Push to GitHub after committing
             </label>
             <div className="flex gap-3">
@@ -1016,7 +1124,7 @@ export default function AdminPanel() {
                         Local only — edits are written to the repo&apos;s JSON files.{' '}
                         <button
                             type="button"
-                            className="font-medium text-[#7C4DFF] hover:underline"
+                            className="font-medium text-brand hover:underline"
                             onClick={async () => {
                                 await fetch('/api/admin/login', { method: 'DELETE' });
                                 window.location.reload();
@@ -1034,7 +1142,7 @@ export default function AdminPanel() {
                             onClick={() => setTab(t.id)}
                             className={cn(
                                 'rounded-lg px-4 py-2 text-sm font-medium transition',
-                                tab === t.id ? 'bg-[#7C4DFF] text-white' : 'text-gray-500 hover:text-[#7C4DFF]'
+                                tab === t.id ? 'bg-brand text-white' : 'text-gray-500 hover:text-brand'
                             )}
                         >
                             {t.label}

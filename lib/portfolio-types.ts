@@ -111,4 +111,8 @@ export interface SiteSettings {
     cursor: CursorType;
     /** Show the "My Apps" page and its sidebar link on the site. */
     showApps: boolean;
+    /** Site-wide brand colour as #rrggbb (buttons, highlights, nav, cursor, background grid). */
+    brandColor: string;
 }
+
+export const DEFAULT_BRAND_COLOR = '#7C4DFF';

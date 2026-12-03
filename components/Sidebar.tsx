@@ -33,7 +33,7 @@ const LINKS = [
 function Logo({ onClick }: { onClick: () => void }) {
     return (
         <button type="button" onClick={onClick} className="group flex items-center gap-3 text-left">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7C4DFF] font-mono text-sm font-bold text-white shadow-lg shadow-[#7C4DFF]/30 transition-transform group-hover:rotate-6">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand font-mono text-sm font-bold text-white shadow-lg shadow-brand/30 transition-transform group-hover:rotate-6">
                 AT
             </span>
             <span className="leading-tight">
@@ -54,7 +54,7 @@ function RailTip({ children }: { children: React.ReactNode }) {
 }
 
 const railBtn =
-    'group/rail relative flex h-10 w-10 items-center justify-center rounded-xl text-gray-500 transition-colors hover:bg-[#7C4DFF]/10 hover:text-[#7C4DFF] dark:text-gray-400';
+    'group/rail relative flex h-10 w-10 items-center justify-center rounded-xl text-gray-500 transition-colors hover:bg-brand/10 hover:text-brand dark:text-gray-400';
 
 /** Separate page (not a section on the home page); listed only when enabled in admin → Settings. */
 const APPS_ITEM = { id: 'apps', label: 'Apps', icon: Smartphone };
@@ -144,7 +144,7 @@ export default function Sidebar({ showApps = false }: { showApps?: boolean }) {
             <div className="mt-auto flex flex-col items-center gap-2 pt-8">
                 <FlowerMenu
                     menuItems={LINKS}
-                    backgroundColor="#7C4DFF"
+                    backgroundColor="var(--brand)"
                     iconColor="#ffffff"
                     togglerSize={44}
                     petalGap={14}
@@ -173,7 +173,7 @@ export default function Sidebar({ showApps = false }: { showApps?: boolean }) {
                     aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
                     aria-expanded={!collapsed}
                     title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-                    className="absolute -right-3.5 top-9 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 shadow-sm transition-colors hover:border-[#7C4DFF] hover:text-[#7C4DFF] dark:border-white/10 dark:bg-[#141418] dark:text-gray-400"
+                    className="absolute -right-3.5 top-9 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 shadow-sm transition-colors hover:border-brand hover:text-brand dark:border-white/10 dark:bg-[#141418] dark:text-gray-400"
                 >
                     {collapsed ? <PanelLeftOpen size={14} /> : <PanelLeftClose size={14} />}
                 </button>
@@ -187,7 +187,7 @@ export default function Sidebar({ showApps = false }: { showApps?: boolean }) {
                         type="button"
                         onClick={() => go('home')}
                         aria-label="Go to top"
-                        className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7C4DFF] font-mono text-sm font-bold text-white shadow-lg shadow-[#7C4DFF]/30"
+                        className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand font-mono text-sm font-bold text-white shadow-lg shadow-brand/30"
                     >
                         AT
                     </button>
@@ -201,7 +201,7 @@ export default function Sidebar({ showApps = false }: { showApps?: boolean }) {
                                     onClick={() => go(id)}
                                     aria-label={label}
                                     aria-current={isActive ? 'true' : undefined}
-                                    className={cn(railBtn, isActive && 'bg-[#7C4DFF]/10 text-[#7C4DFF] dark:text-[#7C4DFF]')}
+                                    className={cn(railBtn, isActive && 'bg-brand/10 text-brand dark:text-brand')}
                                 >
                                     <Icon size={19} aria-hidden="true" />
                                     <RailTip>{label}</RailTip>
@@ -244,7 +244,7 @@ export default function Sidebar({ showApps = false }: { showApps?: boolean }) {
                     <HiMenuAlt2 size={22} />
                 </button>
                 <Link href="/" className="font-mono text-sm font-bold">
-                    AT<span className="text-[#7C4DFF]">.</span>
+                    AT<span className="text-brand">.</span>
                 </Link>
                 <AnimatedThemeToggler
                     className="rounded-full p-2 text-gray-600 dark:text-yellow-400"

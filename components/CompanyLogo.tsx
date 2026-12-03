@@ -31,7 +31,7 @@ export default function CompanyLogo({ name, logo, size = 40, className }: Compan
                 <Image src={logo} alt={`${name} logo`} fill sizes={`${size}px`} unoptimized className="object-contain p-1" />
             ) : (
                 <span
-                    className="flex h-full w-full items-center justify-center bg-linear-to-br from-[#7C4DFF] to-[#4d2bb3] font-bold text-white"
+                    className="flex h-full w-full items-center justify-center bg-linear-to-br from-brand to-brand-deep font-bold text-white"
                     style={{ fontSize: size * 0.36 }}
                 >
                     {initials(name)}

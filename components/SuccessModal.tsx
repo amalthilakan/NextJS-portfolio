@@ -97,7 +97,7 @@ export default function SuccessModal({ isOpen, onClose }: SuccessModalProps) {
 
                             <button
                                 onClick={onClose}
-                                className="w-full py-3 px-6 bg-[#7C4DFF] text-white font-bold rounded-xl hover:bg-[#6c42e0] transition-colors shadow-lg shadow-[#7C4DFF]/30"
+                                className="w-full py-3 px-6 bg-brand text-white font-bold rounded-xl hover:bg-brand-hover transition-colors shadow-lg shadow-brand/30"
                             >
                                 Awesome
                             </button>

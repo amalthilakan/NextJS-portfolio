@@ -34,7 +34,7 @@ export default function ProjectsSection() {
                             <motion.article
                                 key={project.id}
                                 className={cn(
-                                    'group relative flex flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white/90 backdrop-blur-sm transition-colors hover:border-[#7C4DFF]/50 dark:border-white/10 dark:bg-[#111114]/90',
+                                    'group relative flex flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white/90 backdrop-blur-sm transition-colors hover:border-brand/50 dark:border-white/10 dark:bg-[#111114]/90',
                                     featured && 'md:col-span-2 md:flex-row'
                                 )}
                                 initial={{ opacity: 0, y: 30 }}
@@ -62,7 +62,7 @@ export default function ProjectsSection() {
                                     <p className="mt-3 leading-relaxed text-gray-600 dark:text-gray-400">{project.description}</p>
                                     <ul className="mt-5 flex flex-wrap gap-2">
                                         {tags.map((tag) => (
-                                            <li key={tag} className="rounded-full bg-[#7C4DFF]/10 px-3 py-1 font-mono text-[11px] text-[#7C4DFF]">
+                                            <li key={tag} className="rounded-full bg-brand/10 px-3 py-1 font-mono text-[11px] text-brand">
                                                 {tag}
                                             </li>
                                         ))}
@@ -71,12 +71,12 @@ export default function ProjectsSection() {
                                     {(isRepo(project.github) || isLink(project.live)) && (
                                         <div className="mt-auto flex gap-5 pt-7 text-sm font-medium">
                                             {isRepo(project.github) && (
-                                                <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-gray-600 hover:text-[#7C4DFF] dark:text-gray-300">
+                                                <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-gray-600 hover:text-brand dark:text-gray-300">
                                                     <FaGithub /> Code
                                                 </a>
                                             )}
                                             {isLink(project.live) && (
-                                                <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-gray-600 hover:text-[#7C4DFF] dark:text-gray-300">
+                                                <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-gray-600 hover:text-brand dark:text-gray-300">
                                                     Live <HiArrowUpRight />
                                                 </a>
                                             )}

@@ -89,7 +89,7 @@ export default async function AppDetailPage({ params }: Props) {
     const linksOnly = downloads.length > 0 && downloads.every((d) => !isLocalFile(d.url));
 
     // Per-app accent, used through var(--app-accent) by every accent class on this page.
-    const theme = { '--app-accent': app.accent || '#7C4DFF', '--app-accent-ink': app.accentInk || '#ffffff' } as CSSProperties;
+    const theme = { '--app-accent': app.accent || 'var(--brand)', '--app-accent-ink': app.accentInk || '#ffffff' } as CSSProperties;
 
     return (
         <div className="relative w-full" style={theme}>

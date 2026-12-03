@@ -17,7 +17,7 @@ export default function ExperienceSection() {
 
                 <ol className="relative">
                     {/* Timeline rail behind the logos */}
-                    <span className="absolute bottom-6 left-7 top-6 w-px bg-linear-to-b from-[#7C4DFF] via-gray-200 to-transparent dark:via-white/10" />
+                    <span className="absolute bottom-6 left-7 top-6 w-px bg-linear-to-b from-brand via-gray-200 to-transparent dark:via-white/10" />
 
                     {experiences.map((exp) => {
                         const current = /present/i.test(exp.duration);
@@ -44,18 +44,18 @@ export default function ExperienceSection() {
                                     )}
                                 </div>
 
-                                <div className="rounded-3xl border border-gray-200 bg-white/90 backdrop-blur-sm p-6 transition-colors hover:border-[#7C4DFF]/40 dark:border-white/10 dark:bg-[#111114]/90 md:p-7">
+                                <div className="rounded-3xl border border-gray-200 bg-white/90 backdrop-blur-sm p-6 transition-colors hover:border-brand/40 dark:border-white/10 dark:bg-[#111114]/90 md:p-7">
                                     <p className="mb-2 font-mono text-xs text-gray-500 md:hidden">{exp.duration}</p>
                                     <h3 className="text-xl font-bold text-gray-900 dark:text-white">{exp.role}</h3>
                                     <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                                        <span className="font-semibold text-[#7C4DFF]">{exp.company}</span>
+                                        <span className="font-semibold text-brand">{exp.company}</span>
                                         {exp.location && (
                                             <span className="inline-flex items-center gap-1 text-gray-500">
                                                 <HiOutlineLocationMarker /> {exp.location}
                                             </span>
                                         )}
                                         {exp.website && (
-                                            <a href={exp.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-gray-500 hover:text-[#7C4DFF]">
+                                            <a href={exp.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-gray-500 hover:text-brand">
                                                 <HiOutlineExternalLink /> Website
                                             </a>
                                         )}
@@ -64,7 +64,7 @@ export default function ExperienceSection() {
                                         <ul className="mt-5 space-y-2.5">
                                             {bullets.map((item, bi) => (
                                                 <li key={bi} className="flex gap-3 text-gray-600 dark:text-gray-400">
-                                                    <span className="mt-2.5 h-px w-3 shrink-0 bg-[#7C4DFF]" />
+                                                    <span className="mt-2.5 h-px w-3 shrink-0 bg-brand" />
                                                     {item}
                                                 </li>
                                             ))}
