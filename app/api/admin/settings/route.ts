@@ -20,8 +20,11 @@ export async function PUT(req: Request) {
     if (!body || !CURSOR_TYPES.includes(body.cursor as SiteSettings['cursor'])) {
         return NextResponse.json({ error: `cursor must be one of: ${CURSOR_TYPES.join(', ')}` }, { status: 400 });
     }
+    if (typeof body.showApps !== 'boolean') {
+        return NextResponse.json({ error: 'showApps must be true or false' }, { status: 400 });
+    }
 
-    const settings: SiteSettings = { cursor: body.cursor! };
+    const settings: SiteSettings = { cursor: body.cursor!, showApps: body.showApps };
     await fs.writeFile(FILE, JSON.stringify(settings, null, 2) + '\n', 'utf-8');
     return NextResponse.json({ ok: true });
 }

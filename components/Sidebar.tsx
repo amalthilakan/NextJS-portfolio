@@ -6,7 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLenis } from 'lenis/react';
 import { HiMenuAlt2, HiX } from 'react-icons/hi';
-import { Briefcase, Code2, FolderKanban, House, Mail, PanelLeftClose, PanelLeftOpen, User } from 'lucide-react';
+import { Briefcase, Code2, FolderKanban, House, Mail, PanelLeftClose, PanelLeftOpen, Smartphone, User } from 'lucide-react';
 import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin, IconPalette } from '@tabler/icons-react';
 import MenuAnimation from '@/components/animata/list/menu-animation';
 import FlowerMenu from '@/components/animata/fabs/flower-menu';
@@ -55,7 +55,10 @@ function RailTip({ children }: { children: React.ReactNode }) {
 const railBtn =
     'group/rail relative flex h-10 w-10 items-center justify-center rounded-xl text-gray-500 transition-colors hover:bg-[#7C4DFF]/10 hover:text-[#7C4DFF] dark:text-gray-400';
 
-export default function Sidebar() {
+/** Separate page (not a section on the home page); listed only when enabled in admin → Settings. */
+const APPS_ITEM = { id: 'apps', label: 'Apps', icon: Smartphone };
+
+export default function Sidebar({ showApps = false }: { showApps?: boolean }) {
     const [active, setActive] = useState('home');
     const [open, setOpen] = useState(false);
     const [collapsed, setCollapsed] = useState(false);
@@ -63,6 +66,10 @@ export default function Sidebar() {
     const pathname = usePathname();
     const router = useRouter();
     const onHome = pathname === '/';
+    // Apps sits just before Contact when it is enabled.
+    const navItems = showApps
+        ? [...NAV_SECTIONS.filter((s) => s.id !== 'contact'), APPS_ITEM, ...NAV_SECTIONS.filter((s) => s.id === 'contact')]
+        : NAV_SECTIONS;
 
     // Track which section is in view.
     useEffect(() => {
@@ -101,8 +108,14 @@ export default function Sidebar() {
         else lenis?.start();
     }, [open, lenis]);
 
+    const currentId = pathname.startsWith('/apps') ? APPS_ITEM.id : onHome ? active : undefined;
+
     const go = (id: string) => {
         setOpen(false);
+        if (id === APPS_ITEM.id) {
+            router.push('/apps');
+            return;
+        }
         if (!onHome) {
             router.push(id === 'home' ? '/' : `/#${id}`);
             return;
@@ -121,9 +134,9 @@ export default function Sidebar() {
                 <MenuAnimation
                     className="gap-1"
                     labelClassName={navFont.className}
-                    activeId={onHome ? active : undefined}
+                    activeId={currentId}
                     onSelect={go}
-                    menuItems={NAV_SECTIONS.map(({ id, label }) => ({ id, label }))}
+                    menuItems={navItems.map(({ id, label }) => ({ id, label }))}
                 />
             </nav>
 
@@ -174,8 +187,8 @@ export default function Sidebar() {
                         AT
                     </button>
                     <nav aria-label="Main navigation" className="mt-12 flex flex-col items-center gap-2">
-                        {NAV_SECTIONS.map(({ id, label, icon: Icon }) => {
-                            const isActive = onHome && active === id;
+                        {navItems.map(({ id, label, icon: Icon }) => {
+                            const isActive = currentId === id;
                             return (
                                 <button
                                     key={id}
