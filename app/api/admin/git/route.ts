@@ -6,7 +6,7 @@ import { guardAdmin, PROJECT_ROOT } from '@/lib/admin-guard';
 const run = promisify(execFile);
 
 /** Only content managed by the admin panel is ever staged. */
-const CONTENT_PATHS = ['data', 'public/logos', 'public/projects'];
+const CONTENT_PATHS = ['data', 'public/logos', 'public/projects', 'public/apps', 'public/app-files'];
 
 async function git(...args: string[]) {
     const { stdout } = await run('git', args, { cwd: PROJECT_ROOT, windowsHide: true });

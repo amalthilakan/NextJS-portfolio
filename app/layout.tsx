@@ -64,7 +64,7 @@ export default function RootLayout({
           }} />
           <GridBackground />
           <SiteCursor type={settings.cursor} />
-          <Sidebar />
+          <Sidebar showApps={settings.showApps} />
           <SmoothScroller>
             <main className="relative z-[1] grow w-full flex flex-col pt-14 lg:pt-0 lg:pl-(--sidebar-w) lg:transition-[padding] lg:duration-300">
               {children}

@@ -6,7 +6,7 @@ import { HiPlus, HiTrash, HiArrowUp, HiArrowDown, HiSave, HiUpload } from 'react
 import CompanyLogo from '@/components/CompanyLogo';
 import { cn } from '@/lib/utils';
 import { SKILL_ICONS, SKILL_ICON_KEYS } from '@/lib/skill-icons';
-import type { CollectionName, CursorType, Experience, Project, SiteSettings, SkillGroup } from '@/lib/portfolio-types';
+import type { AppDownload, AppEntry, AppText, CollectionName, CursorType, Experience, Project, SiteSettings, SkillGroup } from '@/lib/portfolio-types';
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -71,7 +71,9 @@ function useCollection<T extends { id: string }>(name: CollectionName) {
     return { items, setItems, loading, dirty, saving, save };
 }
 
-async function uploadImage(file: File, folder: 'logos' | 'projects', name: string) {
+type UploadFolder = 'logos' | 'projects' | 'apps' | 'app-files';
+
+async function uploadImage(file: File, folder: UploadFolder, name: string) {
     const form = new FormData();
     form.append('file', file);
     form.append('folder', folder);
@@ -127,7 +129,7 @@ function ImageField({ label, value, onChange, folder, name, preview }: {
     label: string;
     value: string;
     onChange: (v: string) => void;
-    folder: 'logos' | 'projects';
+    folder: 'logos' | 'projects' | 'apps';
     name: string;
     preview: React.ReactNode;
 }) {
@@ -379,6 +381,325 @@ function ProjectsEditor() {
     );
 }
 
+/* -------------------------------------------------------------------- apps */
+
+const APP_FILE_ACCEPT = '.apk,.aab,.ipa,.zip,.exe,.msi,.dmg,.appimage,.deb';
+const PLATFORM_OPTIONS = ['', 'android', 'windows', 'ios', 'macos', 'linux', 'web'];
+
+/** Upload button that stores a file and hands back its public path. */
+function UploadButton({ label, accept, folder, name, onUploaded }: {
+    label: string;
+    accept: string;
+    folder: UploadFolder;
+    name: string;
+    onUploaded: (path: string) => void;
+}) {
+    const [busy, setBusy] = useState(false);
+    return (
+        <span className={cn('relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-1.5 text-sm hover:border-[#7C4DFF] hover:text-[#7C4DFF] dark:border-white/10', busy && 'opacity-50')}>
+            <HiUpload /> {busy ? 'Uploading…' : label}
+            <input
+                type="file"
+                accept={accept}
+                className="absolute inset-0 cursor-pointer opacity-0"
+                disabled={busy}
+                onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = '';
+                    if (!file) return;
+                    setBusy(true);
+                    try {
+                        onUploaded(await uploadImage(file, folder, `${name}-${file.name.replace(/\.[^.]+$/, '')}`));
+                        toast.success('Uploaded — remember to save');
+                    } catch (err) {
+                        toast.error((err as Error).message);
+                    } finally {
+                        setBusy(false);
+                    }
+                }}
+            />
+        </span>
+    );
+}
+
+/** One download: label + URL (+ upload), and the optional card details shown on the app page. */
+function DownloadRow({ value, appName, onChange, onRemove }: {
+    value: AppDownload;
+    appName: string;
+    onChange: (v: AppDownload) => void;
+    onRemove: () => void;
+}) {
+    const [open, setOpen] = useState(false);
+    const set = (patch: Partial<AppDownload>) => onChange({ ...value, ...patch });
+    return (
+        <div className="rounded-xl border border-gray-200 p-2 dark:border-white/10">
+            <div className="flex flex-wrap items-center gap-2">
+                <input className={cn(inputCls, 'w-44 py-1.5')} value={value.label} placeholder="Download for Android" onChange={(e) => set({ label: e.target.value })} />
+                <input
+                    className={cn(inputCls, 'min-w-48 flex-1 py-1.5')}
+                    value={value.url}
+                    placeholder="/app-files/app.apk or https://play.google.com/…"
+                    onChange={(e) => set({ url: e.target.value })}
+                />
+                <UploadButton label="Upload file" accept={APP_FILE_ACCEPT} folder="app-files" name={appName} onUploaded={(url) => set({ url, label: value.label || 'Download' })} />
+                <button type="button" className="px-2 py-1.5 text-xs text-gray-500 hover:text-[#7C4DFF]" onClick={() => setOpen((o) => !o)}>
+                    {open ? 'Hide card' : 'Card details'}
+                </button>
+                <button type="button" aria-label="Remove download" className="p-1.5 text-gray-400 hover:text-red-500" onClick={onRemove}>
+                    <HiTrash />
+                </button>
+            </div>
+            {open && (
+                <div className="mt-3 grid gap-3 border-t border-gray-200 pt-3 sm:grid-cols-2 dark:border-white/10">
+                    <Field label="Platform icon">
+                        <select className={inputCls} value={value.platform ?? ''} onChange={(e) => set({ platform: e.target.value || undefined })}>
+                            {PLATFORM_OPTIONS.map((p) => <option key={p} value={p}>{p || '(download icon)'}</option>)}
+                        </select>
+                    </Field>
+                    <Field label="Card title"><Text value={value.title ?? ''} onChange={(title) => set({ title })} placeholder="PhoneMic for Android" /></Field>
+                    <Field label="Subtitle"><Text value={value.subtitle ?? ''} onChange={(subtitle) => set({ subtitle })} placeholder="The microphone app for your phone" /></Field>
+                    <Field label="System"><Text value={value.system ?? ''} onChange={(system) => set({ system })} placeholder="Android 7 or newer" /></Field>
+                    <Field label="File"><Text value={value.file ?? ''} onChange={(file) => set({ file })} placeholder="App.apk · 73 KB" /></Field>
+                    <Field label="Install"><Text value={value.install ?? ''} onChange={(install) => set({ install })} placeholder="Download, then tap the file." /></Field>
+                    <div className="sm:col-span-2">
+                        <Field label="Note (small print under the button)"><Area rows={2} value={value.note ?? ''} onChange={(note) => set({ note })} /></Field>
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+}
+
+/** Editable list of { title, text } entries: setup steps, features, FAQ. */
+function TextListField({ label, hint, items, onChange, titlePlaceholder, textPlaceholder, addLabel }: {
+    label: string;
+    hint?: string;
+    items: AppText[];
+    onChange: (items: AppText[]) => void;
+    titlePlaceholder: string;
+    textPlaceholder: string;
+    addLabel: string;
+}) {
+    return (
+        <div className="space-y-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">{label}</span>
+            {items.map((item, i) => (
+                <div key={i} className="flex items-start gap-2 rounded-xl border border-gray-200 p-2 dark:border-white/10">
+                    <span className="w-5 pt-2 text-center font-mono text-xs text-gray-400">{i + 1}</span>
+                    <div className="flex-1 space-y-2">
+                        <input className={cn(inputCls, 'py-1.5 font-medium')} value={item.title} placeholder={titlePlaceholder} onChange={(e) => onChange(items.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)))} />
+                        <textarea className={cn(inputCls, 'py-1.5')} rows={2} value={item.text} placeholder={textPlaceholder} onChange={(e) => onChange(items.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)))} />
+                    </div>
+                    <div className="flex flex-col">
+                        <button type="button" aria-label="Move up" className="p-1 text-gray-400 hover:text-[#7C4DFF] disabled:opacity-20" disabled={i === 0} onClick={() => onChange(move(items, i, i - 1))}><HiArrowUp /></button>
+                        <button type="button" aria-label="Move down" className="p-1 text-gray-400 hover:text-[#7C4DFF] disabled:opacity-20" disabled={i === items.length - 1} onClick={() => onChange(move(items, i, i + 1))}><HiArrowDown /></button>
+                        <button type="button" aria-label="Remove" className="p-1 text-gray-400 hover:text-red-500" onClick={() => onChange(items.filter((_, j) => j !== i))}><HiTrash /></button>
+                    </div>
+                </div>
+            ))}
+            <Button onClick={() => onChange([...items, { title: '', text: '' }])}><HiPlus /> {addLabel}</Button>
+            {hint && <span className="block text-xs text-gray-400">{hint}</span>}
+        </div>
+    );
+}
+
+function SubHeading({ children }: { children: React.ReactNode }) {
+    return <h3 className="border-t border-gray-200 pt-6 font-mono text-xs uppercase tracking-[0.25em] text-[#7C4DFF] dark:border-white/10">{children}</h3>;
+}
+
+function AppsEditor() {
+    const { items, setItems, loading, dirty, saving, save } = useCollection<AppEntry>('apps');
+    const [selectedId, setSelectedId] = useState('');
+    const selected = items.find((a) => a.id === selectedId) ?? items[0];
+
+    const update = (patch: Partial<AppEntry>) =>
+        setItems((prev) => prev.map((a) => (a.id === selected?.id ? { ...a, ...patch } : a)));
+
+    const add = () => {
+        const id = uniqueId('new-app', items.map((a) => a.id));
+        setItems((prev) => [
+            { id, name: 'New App', tagline: '', description: '', icon: '', platforms: ['Android'], version: '1.0.0', downloads: [{ label: 'Download APK', url: '' }] },
+            ...prev,
+        ]);
+        setSelectedId(id);
+    };
+
+    if (loading) return <p className="text-gray-400">Loading…</p>;
+
+    const stats = selected?.stats ?? [];
+    const shots = selected?.screenshots ?? [];
+
+    return (
+        <>
+            <p className="mb-4 text-sm text-gray-500">
+                Whether the Apps page and its sidebar link appear on the site is set in the <strong>Settings</strong> tab.
+                {selected && (
+                    <>
+                        {' '}This app&apos;s page: <code className="text-[#7C4DFF]">/apps/{selected.id}</code>
+                    </>
+                )}
+            </p>
+            <SaveBar dirty={dirty} saving={saving} onSave={save} onAdd={add} addLabel="Add app" />
+            <ListDetail
+                items={items}
+                selectedId={selected?.id ?? ''}
+                onSelect={setSelectedId}
+                onMove={(a, b) => setItems((prev) => move(prev, a, b))}
+                renderRow={(a) => (
+                    <>
+                        <CompanyLogo name={a.name} logo={a.icon} size={32} />
+                        <span className="min-w-0">
+                            <span className="block truncate font-medium">{a.name || 'Untitled'}</span>
+                            <span className="block truncate text-xs text-gray-400">{a.platforms.join(', ')}{a.version ? ` · v${a.version}` : ''}</span>
+                        </span>
+                    </>
+                )}
+            >
+                {selected ? (
+                    <div className="space-y-5">
+                        {/* ---- Basics */}
+                        <div className="grid gap-5 sm:grid-cols-2">
+                            <Field label="Name"><Text value={selected.name} onChange={(name) => update({ name })} /></Field>
+                            <Field label="Version"><Text value={selected.version} onChange={(version) => update({ version })} placeholder="1.0.0" /></Field>
+                        </div>
+                        <Field label="Tagline"><Text value={selected.tagline} onChange={(tagline) => update({ tagline })} placeholder="One line about the app" /></Field>
+                        <Field label="Purpose" hint="What the app is for. Shown as the main text under the headline.">
+                            <Area value={selected.description} onChange={(description) => update({ description })} />
+                        </Field>
+                        <Field label="Platforms" hint="Comma separated, e.g. Android, Windows, iOS, Web.">
+                            <Text value={selected.platforms.join(', ')} onChange={(v) => update({ platforms: v.split(',').map((t) => t.trimStart()) })} />
+                        </Field>
+                        <ImageField
+                            label="App icon"
+                            folder="apps"
+                            name={selected.name}
+                            value={selected.icon}
+                            onChange={(icon) => update({ icon })}
+                            preview={<CompanyLogo name={selected.name} logo={selected.icon} size={44} />}
+                        />
+
+                        {/* ---- Downloads */}
+                        <SubHeading>Downloads</SubHeading>
+                        <div className="space-y-2">
+                            {selected.downloads.map((d, i) => (
+                                <DownloadRow
+                                    key={i}
+                                    value={d}
+                                    appName={selected.name}
+                                    onChange={(v) => update({ downloads: selected.downloads.map((x, j) => (j === i ? v : x)) })}
+                                    onRemove={() => update({ downloads: selected.downloads.filter((_, j) => j !== i) })}
+                                />
+                            ))}
+                            <Button onClick={() => update({ downloads: [...selected.downloads, { label: '', url: '' }] })}>
+                                <HiPlus /> Add download
+                            </Button>
+                            <span className="block text-xs text-gray-400">
+                                Upload an installer (APK, EXE, ZIP… up to 95 MB, saved to /public/app-files) or paste a store link.
+                                Open <em>Card details</em> to fill in the download card (platform icon, system, file size, install notes).
+                            </span>
+                        </div>
+
+                        {/* ---- Page design */}
+                        <SubHeading>Page design</SubHeading>
+                        <div className="grid gap-5 sm:grid-cols-2">
+                            <Field label="Accent colour" hint="Buttons, highlights and step numbers on this app's page.">
+                                <div className="flex items-center gap-2">
+                                    <input type="color" className="h-9 w-12 cursor-pointer rounded border border-gray-300 bg-transparent dark:border-white/10" value={selected.accent || '#7C4DFF'} onChange={(e) => update({ accent: e.target.value })} />
+                                    <Text value={selected.accent ?? ''} onChange={(accent) => update({ accent: accent || undefined })} placeholder="#7C4DFF" />
+                                </div>
+                            </Field>
+                            <Field label="Text on accent" hint="Use a dark colour if the accent is light.">
+                                <div className="flex items-center gap-2">
+                                    <input type="color" className="h-9 w-12 cursor-pointer rounded border border-gray-300 bg-transparent dark:border-white/10" value={selected.accentInk || '#ffffff'} onChange={(e) => update({ accentInk: e.target.value })} />
+                                    <Text value={selected.accentInk ?? ''} onChange={(accentInk) => update({ accentInk: accentInk || undefined })} placeholder="#ffffff" />
+                                </div>
+                            </Field>
+                        </div>
+                        <Field label="Eyebrow" hint="Small label above the headline."><Text value={selected.eyebrow ?? ''} onChange={(eyebrow) => update({ eyebrow: eyebrow || undefined })} placeholder="Android → Windows over Wi-Fi" /></Field>
+                        <Field label="Headline" hint="Wrap words in *stars* to colour them with the accent. Empty = the app name.">
+                            <Text value={selected.headline ?? ''} onChange={(headline) => update({ headline: headline || undefined })} placeholder="Your phone is now your *PC microphone*." />
+                        </Field>
+                        <label className="flex items-center gap-2 text-sm">
+                            <input type="checkbox" className="accent-[#7C4DFF]" checked={!!selected.heroMeter} onChange={(e) => update({ heroMeter: e.target.checked || undefined })} />
+                            Show the animated level meter in the hero card
+                        </label>
+                        <div className="space-y-2">
+                            <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">Hero stats</span>
+                            {stats.map((s, i) => (
+                                <div key={i} className="flex items-center gap-2">
+                                    <input className={cn(inputCls, 'py-1.5')} value={s.label} placeholder="Typical delay" onChange={(e) => update({ stats: stats.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)) })} />
+                                    <input className={cn(inputCls, 'py-1.5 font-mono')} value={s.value} placeholder="≈ 48 ms" onChange={(e) => update({ stats: stats.map((x, j) => (j === i ? { ...x, value: e.target.value } : x)) })} />
+                                    <button type="button" aria-label="Remove stat" className="p-1.5 text-gray-400 hover:text-red-500" onClick={() => update({ stats: stats.filter((_, j) => j !== i) })}><HiTrash /></button>
+                                </div>
+                            ))}
+                            <Button onClick={() => update({ stats: [...stats, { label: '', value: '' }] })}><HiPlus /> Add stat</Button>
+                            <span className="block text-xs text-gray-400">The hero card appears when there are stats or the level meter is on.</span>
+                        </div>
+
+                        {/* ---- Sections */}
+                        <SubHeading>Sections</SubHeading>
+                        <TextListField
+                            label="Setup steps"
+                            items={selected.steps ?? []}
+                            onChange={(steps) => update({ steps })}
+                            titlePlaceholder="Install the app"
+                            textPlaceholder="What to do in this step"
+                            addLabel="Add step"
+                        />
+                        <TextListField
+                            label="Features"
+                            items={selected.features ?? []}
+                            onChange={(features) => update({ features })}
+                            titlePlaceholder="Works offline"
+                            textPlaceholder="One or two sentences"
+                            addLabel="Add feature"
+                        />
+                        <div className="space-y-2">
+                            <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">Screenshots</span>
+                            {shots.map((s, i) => (
+                                <div key={i} className="flex flex-wrap items-center gap-2 rounded-xl border border-gray-200 p-2 dark:border-white/10">
+                                    {s.src ? <img src={s.src} alt="" className="h-10 w-10 shrink-0 rounded object-cover" /> : <span className="h-10 w-10 shrink-0 rounded bg-gray-200 dark:bg-white/10" />}
+                                    <input className={cn(inputCls, 'min-w-40 flex-1 py-1.5')} value={s.src} placeholder="/apps/app/screenshot.png" onChange={(e) => update({ screenshots: shots.map((x, j) => (j === i ? { ...x, src: e.target.value } : x)) })} />
+                                    <UploadButton label="Upload" accept="image/*" folder="apps" name={selected.name} onUploaded={(src) => update({ screenshots: shots.map((x, j) => (j === i ? { ...x, src } : x)) })} />
+                                    <input className={cn(inputCls, 'min-w-40 flex-1 py-1.5')} value={s.caption} placeholder="Caption" onChange={(e) => update({ screenshots: shots.map((x, j) => (j === i ? { ...x, caption: e.target.value } : x)) })} />
+                                    <button type="button" aria-label="Remove screenshot" className="p-1.5 text-gray-400 hover:text-red-500" onClick={() => update({ screenshots: shots.filter((_, j) => j !== i) })}><HiTrash /></button>
+                                </div>
+                            ))}
+                            <Button onClick={() => update({ screenshots: [...shots, { src: '', caption: '' }] })}><HiPlus /> Add screenshot</Button>
+                        </div>
+                        <TextListField
+                            label="Troubleshooting (FAQ)"
+                            items={selected.faq ?? []}
+                            onChange={(faq) => update({ faq })}
+                            titlePlaceholder="The app won't connect"
+                            textPlaceholder="The answer"
+                            addLabel="Add question"
+                        />
+                        <Field label="Source code link" hint="A file (upload a .zip as a download above, then copy its path) or a GitHub URL.">
+                            <Text value={selected.sourceUrl ?? ''} onChange={(sourceUrl) => update({ sourceUrl: sourceUrl || undefined })} placeholder="https://github.com/… or /app-files/app-source.zip" />
+                        </Field>
+
+                        <div className="flex justify-end border-t border-gray-200 pt-5 dark:border-white/10">
+                            <Button
+                                variant="danger"
+                                onClick={() => {
+                                    if (!confirm(`Delete ${selected.name}?`)) return;
+                                    setItems((prev) => prev.filter((a) => a.id !== selected.id));
+                                    setSelectedId('');
+                                }}
+                            >
+                                <HiTrash /> Delete
+                            </Button>
+                        </div>
+                    </div>
+                ) : (
+                    <p className="text-gray-400">Add an app to get started.</p>
+                )}
+            </ListDetail>
+        </>
+    );
+}
+
 /* ------------------------------------------------------------------ skills */
 
 function SkillsEditor() {
@@ -507,7 +828,7 @@ function SettingsEditor() {
             .catch(() => toast.error('Failed to load settings'));
     }, []);
 
-    const dirty = !!settings && !!saved && settings.cursor !== saved.cursor;
+    const dirty = !!settings && !!saved && (settings.cursor !== saved.cursor || settings.showApps !== saved.showApps);
 
     const save = async () => {
         if (!settings) return;
@@ -576,6 +897,30 @@ function SettingsEditor() {
                 After saving, the dev server reloads with the new cursor. Use the Publish tab to put it on the live site.
                 Touch devices never show a custom cursor.
             </p>
+
+            <h2 className="pt-6 font-mono text-xs uppercase tracking-[0.25em] text-gray-500">Apps page</h2>
+            <label className="flex cursor-pointer items-center justify-between gap-6 rounded-2xl border border-gray-200 p-5 dark:border-white/10">
+                <span>
+                    <span className="flex items-center gap-2 font-semibold">
+                        Show &ldquo;My Apps&rdquo; on the site
+                        <span className={cn('rounded-full px-2 py-0.5 font-mono text-[11px] font-normal', saved?.showApps ? 'bg-emerald-500/10 text-emerald-500' : 'bg-gray-500/10 text-gray-400')}>
+                            {saved?.showApps ? 'visible' : 'hidden'}
+                        </span>
+                    </span>
+                    <span className="mt-1 block text-sm text-gray-500">
+                        Adds an &ldquo;Apps&rdquo; link to the sidebar and turns on the /apps page. When off, the link is gone and /apps shows &ldquo;not found&rdquo;.
+                    </span>
+                </span>
+                <button
+                    type="button"
+                    role="switch"
+                    aria-checked={settings.showApps}
+                    onClick={() => setSettings({ ...settings, showApps: !settings.showApps })}
+                    className={cn('relative h-7 w-12 shrink-0 rounded-full transition-colors', settings.showApps ? 'bg-[#7C4DFF]' : 'bg-gray-300 dark:bg-white/15')}
+                >
+                    <span className={cn('absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all', settings.showApps ? 'left-6' : 'left-1')} />
+                </button>
+            </label>
         </div>
     );
 }
@@ -654,6 +999,7 @@ const TABS = [
     { id: 'experiences', label: 'Experience', Component: ExperiencesEditor },
     { id: 'projects', label: 'Projects', Component: ProjectsEditor },
     { id: 'skills', label: 'Skills', Component: SkillsEditor },
+    { id: 'apps', label: 'Apps', Component: AppsEditor },
     { id: 'settings', label: 'Settings', Component: SettingsEditor },
     { id: 'publish', label: 'Publish', Component: PublishPanel },
 ] as const;

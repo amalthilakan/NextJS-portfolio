@@ -3,9 +3,17 @@ import path from 'path';
 import { NextResponse } from 'next/server';
 import { guardAdmin, PUBLIC_DIR } from '@/lib/admin-guard';
 
-const FOLDERS = new Set(['logos', 'projects']);
-const EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.svg', '.gif', '.avif']);
-const MAX_BYTES = 5 * 1024 * 1024;
+const IMAGE_EXT = ['.png', '.jpg', '.jpeg', '.webp', '.svg', '.gif', '.avif'];
+const MB = 1024 * 1024;
+
+/** Upload folders under public/: which file types each accepts and how big they may be. */
+const FOLDERS: Record<string, { extensions: string[]; maxBytes: number }> = {
+    logos: { extensions: IMAGE_EXT, maxBytes: 5 * MB },
+    projects: { extensions: IMAGE_EXT, maxBytes: 5 * MB },
+    apps: { extensions: IMAGE_EXT, maxBytes: 5 * MB }, // app icons
+    // App installers. GitHub rejects files over 100 MB, so stay below that.
+    'app-files': { extensions: ['.apk', '.aab', '.ipa', '.zip', '.exe', '.msi', '.dmg', '.appimage', '.deb'], maxBytes: 95 * MB },
+};
 
 export async function POST(req: Request) {
     const denied = await guardAdmin(req);
@@ -17,11 +25,14 @@ export async function POST(req: Request) {
     const name = String(form.get('name') ?? '');
 
     if (!(file instanceof File)) return NextResponse.json({ error: 'No file' }, { status: 400 });
-    if (!FOLDERS.has(folder)) return NextResponse.json({ error: 'Invalid folder' }, { status: 400 });
-    if (file.size > MAX_BYTES) return NextResponse.json({ error: 'File larger than 5 MB' }, { status: 400 });
+    const rules = FOLDERS[folder];
+    if (!rules) return NextResponse.json({ error: 'Invalid folder' }, { status: 400 });
+    if (file.size > rules.maxBytes) {
+        return NextResponse.json({ error: `File larger than ${rules.maxBytes / MB} MB` }, { status: 400 });
+    }
 
     const ext = path.extname(file.name).toLowerCase();
-    if (!EXTENSIONS.has(ext)) return NextResponse.json({ error: `Unsupported file type ${ext}` }, { status: 400 });
+    if (!rules.extensions.includes(ext)) return NextResponse.json({ error: `Unsupported file type ${ext}` }, { status: 400 });
 
     const base =
         (name || path.basename(file.name, ext))

@@ -1,0 +1,250 @@
+[
+  {
+    "id": "phonemic",
+    "name": "PhoneMic",
+    "tagline": "Use your Android phone as your PC microphone over Wi-Fi",
+    "description": "PhoneMic streams your Android phone's mic to Windows across your home Wi-Fi with about 50 ms of delay. Discord, Zoom, OBS and games see it as a normal microphone.",
+    "icon": "/apps/phonemic/icon.svg",
+    "platforms": [
+      "Android",
+      "Windows"
+    ],
+    "version": "1.3",
+    "accent": "#3ddc97",
+    "accentInk": "#062a1b",
+    "eyebrow": "Android → Windows over Wi-Fi",
+    "headline": "Your phone is now your *PC microphone*.",
+    "heroMeter": true,
+    "stats": [
+      {
+        "label": "Typical delay",
+        "value": "≈ 48 ms"
+      },
+      {
+        "label": "Audio",
+        "value": "48 kHz · 16-bit mono"
+      },
+      {
+        "label": "Transport",
+        "value": "UDP over Wi-Fi"
+      }
+    ],
+    "downloads": [
+      {
+        "label": "Download for Windows",
+        "url": "/app-files/phonemic/PhoneMic.exe",
+        "platform": "windows",
+        "title": "PhoneMic for Windows",
+        "subtitle": "The receiver that turns your phone into a PC mic",
+        "system": "Windows 10 or 11, 64-bit",
+        "file": "PhoneMic.exe · 7.0 MB",
+        "install": "None. Save it anywhere and double-click to run.",
+        "note": "Also install VB-Audio Virtual Cable (free, vb-audio.com/Cable). It creates the microphone your Windows apps pick. Restart the PC afterwards."
+      },
+      {
+        "label": "Download for Android",
+        "url": "/app-files/phonemic/PhoneMic.apk",
+        "platform": "android",
+        "title": "PhoneMic for Android",
+        "subtitle": "The microphone app for your phone",
+        "system": "Android 7 or newer",
+        "file": "PhoneMic.apk · 73 KB",
+        "install": "Open this page on your phone, download, then tap the file.",
+        "note": "Easiest way: run the Windows app first and scan its QR code with your phone camera. It offers the app straight from your PC."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Install VB-Cable",
+        "text": "Run VBCABLE_Setup_x64.exe as administrator, then restart. This adds the \"CABLE Output\" microphone."
+      },
+      {
+        "title": "Open PhoneMic.exe",
+        "text": "If Windows says it protected your PC, choose More info → Run anyway. Allow it on Private networks when the firewall asks."
+      },
+      {
+        "title": "Scan the QR code",
+        "text": "Point your phone camera at the code in the PhoneMic window. The app opens and connects, or offers itself for download."
+      },
+      {
+        "title": "Pick the mic",
+        "text": "In Discord, Zoom, OBS or Windows Sound settings, choose CABLE Output (VB-Audio Virtual Cable)."
+      }
+    ],
+    "features": [
+      {
+        "title": "Finds your PC by itself",
+        "text": "The app looks for PhoneMic on your Wi-Fi. Pick it from the list, or type the address shown on the PC."
+      },
+      {
+        "title": "Works with the screen off",
+        "text": "Streaming carries on in the background. Mute or stop it from the notification."
+      },
+      {
+        "title": "Tuned for Wi-Fi",
+        "text": "Raw audio over UDP, with Wi-Fi power saving switched off while you stream. A small buffer on the PC keeps the delay from creeping up."
+      },
+      {
+        "title": "Sound controls",
+        "text": "Choose the mic (raw, voice, back camera mic), boost volume up to 400%, and switch on noise suppression or echo cancellation."
+      },
+      {
+        "title": "Live stats",
+        "text": "The app shows estimated delay, Wi-Fi time, PC buffer and lost packets while you talk."
+      },
+      {
+        "title": "Safe mode for streaming",
+        "text": "One click on the eye hides your PC's IP and name, the phone's name and the QR code, so you can share your screen or go live safely."
+      },
+      {
+        "title": "Mini widget",
+        "text": "Shrink the Windows app to a small always-on-top bar with just a status mic, level meter and icons. Drag it anywhere."
+      },
+      {
+        "title": "Light and dark",
+        "text": "The Windows app follows your Windows theme, or set Light or Dark from the toolbar next to the title."
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "/apps/phonemic/pc-app.png",
+        "caption": "PhoneMic for Windows, receiving from a phone"
+      },
+      {
+        "src": "/apps/phonemic/pc-widget.png",
+        "caption": "The mini widget, always on top"
+      }
+    ],
+    "faq": [
+      {
+        "title": "The app says \"No PC found\"",
+        "text": "Check that PhoneMic.exe is open, both devices are on the same Wi-Fi, and Windows Firewall allowed PhoneMic on Private networks. In Windows, the Wi-Fi network itself should be set to Private. Guest networks often stop devices from seeing each other. You can also tap Enter IP in the app and type the address shown in the PC window."
+      },
+      {
+        "title": "Android won't install the app",
+        "text": "Android asks once to allow installing apps from the app you opened the file with, such as Chrome or Files. Allow it, then tap the APK again. If Play Protect warns about an unknown app, choose More details → Install anyway."
+      },
+      {
+        "title": "Windows apps don't hear anything",
+        "text": "Make sure VB-Cable is installed and you restarted afterwards. In the PhoneMic window, \"Send audio to\" should say CABLE Input. Your app's microphone should be set to CABLE Output."
+      },
+      {
+        "title": "The sound crackles or cuts out",
+        "text": "Set Packet size to 10.7 ms in the phone app and Delay buffer to 50 ms in the PC app. A 5 GHz Wi-Fi network, or a PC connected to the router by cable, helps the most."
+      },
+      {
+        "title": "I have an iPhone",
+        "text": "There is no iPhone app, but you can use the mic from Safari. Scan the QR code in the PC app and choose to use the browser. Safari will warn about the certificate first; tap Show Details → visit this website. It's your own PC."
+      }
+    ],
+    "sourceUrl": "https://amalthilakan.github.io/phonemic/PhoneMic-Source.zip?v=c851f61a91"
+  },
+  {
+    "id": "foodpin",
+    "name": "FoodPin",
+    "tagline": "Find restaurants near you and pin the ones to try",
+    "description": "FoodPin finds restaurants around you on a free OpenStreetMap map and lets you bookmark the ones you want to visit, with your own notes and a link for each place. Open any saved spot to see its rating and get directions.",
+    "icon": "/apps/foodpin/icon.png",
+    "platforms": [
+      "Android"
+    ],
+    "version": "1.0.6",
+    "downloads": [
+      {
+        "label": "Download for Android",
+        "url": "/foodpin-v-1.0.6.apk",
+        "platform": "android",
+        "title": "FoodPin for Android",
+        "subtitle": "Find and bookmark restaurants",
+        "system": "Android 7 or newer",
+        "file": "foodpin-v-1.0.6.apk · 82.5 MB",
+        "install": "Download it on your phone, then tap the file.",
+        "note": "Needs an internet connection. You create a free account the first time you open it."
+      }
+    ],
+    "accent": "#FF6B35",
+    "accentInk": "#1f0a02",
+    "eyebrow": "Android · restaurant bookmarks",
+    "headline": "Pin the places *worth eating at*.",
+    "stats": [
+      {
+        "label": "Map",
+        "value": "OpenStreetMap"
+      },
+      {
+        "label": "Works on",
+        "value": "Android 7+"
+      },
+      {
+        "label": "Download",
+        "value": "82.5 MB"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Download the APK",
+        "text": "Open this page on your Android phone and tap Download for Android."
+      },
+      {
+        "title": "Install it",
+        "text": "Tap the downloaded file. Allow installs from your browser or Files app if Android asks. If Play Protect warns about an unknown app, choose More details → Install anyway."
+      },
+      {
+        "title": "Create an account",
+        "text": "Sign up with your email and a password. You need an account to search and to keep your saved places."
+      },
+      {
+        "title": "Find and pin",
+        "text": "Allow location, search for restaurants nearby, and save the ones you want to try."
+      }
+    ],
+    "features": [
+      {
+        "title": "Nearby search",
+        "text": "Uses your location to find restaurants around you, or search for a place by name."
+      },
+      {
+        "title": "Free map",
+        "text": "An OpenStreetMap map, so there's no Google account or API key behind it."
+      },
+      {
+        "title": "Bookmarks",
+        "text": "Save restaurants to visit later. Your list is waiting on the Home tab."
+      },
+      {
+        "title": "Notes and links",
+        "text": "Add your own notes and a social link, such as an Instagram page, to every saved place."
+      },
+      {
+        "title": "Directions",
+        "text": "Open a saved place and tap Get Directions to navigate there in your maps app."
+      },
+      {
+        "title": "Your account",
+        "text": "Set a profile picture, change your password, or delete your account from Settings."
+      },
+      {
+        "title": "Light and dark",
+        "text": "Follows your phone's theme automatically."
+      }
+    ],
+    "faq": [
+      {
+        "title": "Android won't install the app",
+        "text": "Android asks once to allow installing apps from the app you opened the file with, such as Chrome or Files. Allow it, then tap the APK again. If Play Protect warns about an unknown app, choose More details → Install anyway."
+      },
+      {
+        "title": "It says location permission is required",
+        "text": "FoodPin uses your location only to search for restaurants near you. Allow it in your phone's Settings → Apps → FoodPin → Permissions, then search again."
+      },
+      {
+        "title": "No restaurants found nearby",
+        "text": "Try searching for the restaurant by name. The free map search can also be busy for a moment, so try again shortly."
+      },
+      {
+        "title": "I have an iPhone",
+        "text": "FoodPin is Android-only for now."
+      }
+    ]
+  }
+]
