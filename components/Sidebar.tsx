@@ -10,7 +10,6 @@ import { Briefcase, Code2, FolderKanban, House, Mail, PanelLeftClose, PanelLeftO
 import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin, IconPalette } from '@tabler/icons-react';
 import MenuAnimation from '@/components/animata/list/menu-animation';
 import FlowerMenu from '@/components/animata/fabs/flower-menu';
-import { AnimatedThemeToggler } from '@/components/ui/animated-theme-toggler';
 import { cn } from '@/lib/utils';
 import { navFont } from '@/lib/fonts';
 
@@ -152,12 +151,8 @@ export default function Sidebar({ showApps = false }: { showApps?: boolean }) {
                     menuLabel="Links"
                 />
                 <p className="font-mono text-[11px] text-gray-400">links &amp; tools</p>
-                <div className="mt-4 flex w-full items-center justify-between border-t border-gray-200 pt-4 dark:border-white/10">
+                <div className="mt-4 flex w-full items-center border-t border-gray-200 pt-4 dark:border-white/10">
                     <span className="font-mono text-[11px] text-gray-400">© {new Date().getFullYear()}</span>
-                    <AnimatedThemeToggler
-                        className="rounded-full p-2 text-gray-600 transition-colors hover:bg-gray-100 dark:text-yellow-400 dark:hover:bg-white/10"
-                        aria-label="Toggle theme"
-                    />
                 </div>
             </div>
         </>
@@ -222,12 +217,6 @@ export default function Sidebar({ showApps = false }: { showApps?: boolean }) {
                                 <RailTip>{label}</RailTip>
                             </a>
                         ))}
-                        <div className="mt-2 border-t border-gray-200 pt-3 dark:border-white/10">
-                            <AnimatedThemeToggler
-                                className="rounded-full p-2 text-gray-600 transition-colors hover:bg-gray-100 dark:text-yellow-400 dark:hover:bg-white/10"
-                                aria-label="Toggle theme"
-                            />
-                        </div>
                     </div>
                 </div>
             </aside>
@@ -246,10 +235,8 @@ export default function Sidebar({ showApps = false }: { showApps?: boolean }) {
                 <Link href="/" className="font-mono text-sm font-bold">
                     AT<span className="text-brand">.</span>
                 </Link>
-                <AnimatedThemeToggler
-                    className="rounded-full p-2 text-gray-600 dark:text-yellow-400"
-                    aria-label="Toggle theme"
-                />
+                {/* Spacer keeps the logo centred now that there is no theme toggle. */}
+                <span className="w-10" aria-hidden="true" />
             </div>
 
             <AnimatePresence>
